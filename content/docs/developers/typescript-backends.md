@@ -97,9 +97,15 @@ then on, `console.log` (yours, a library's, or a child process's that was given 
 app's log, `<home>/apps/memo/log`.
 
 The backend's child processes inherit neither the connection nor the platform's mark (`GALAXIA_APP`), so a child
-process that imports `@galaxia/app` is not an app. Calling `connect()` in a process that the platform did not start
-rejects with a `GalaxiaError` of kind `not_started`. Test your backend with `FakeGalaxia` instead (see
-[Testing](#testing)).
+process that imports `@galaxia/app` is not an app: its `connect()` rejects with a `GalaxiaError` of kind
+`not_started`. Test your backend with `FakeGalaxia` (see [Testing](#testing)).
+
+A program you run yourself, not installed in Galaxia, connects the same way and works as an installed app does, as
+[Apps Galaxia did not start](writing-an-app.md#apps-galaxia-did-not-start) describes for Python:
+
+```ts
+const galaxia = await connect({ group: "research" }); // its manifest: ./app.toml (or `manifest`)
+```
 
 A test harness's fixed clock reaches a TypeScript backend as it reaches a Python one: through `GALAXIA_CLOCK_BEHIND`,
 `Date.now()` and `new Date()` are held back.

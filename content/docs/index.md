@@ -9,8 +9,7 @@ editor, or an app you build yourself), and know what you and your other agents h
 separates **apps** from **agents**: agents are persistent users of the apps, like you, and every agent and app
 shares one context. Each agent Galaxia runs is called an **actor**, and runs on an existing coding agent, its
 **harness**: Claude Code, Codex, Antigravity, OpenCode or Pi. Actors in the same **group** share context, whichever
-harness runs them, and a **Gatherer** decides what context each one gets before every model call, as described in
-[The Actor-Gatherer Framework for AI Agents](../posts/actor-gatherer/index.md).
+harness runs them. Context is managed with [Actor-Gatherer](../posts/actor-gatherer/index.md).
 
 <figure class="wide" style="max-width:420px;margin-left:auto;margin-right:auto"><img src="../posts/galaxia/figures/architecture.png" alt="Galaxia's architecture. The user reaches the application layer's user interface (Chat, Galaxia manager, Notes, Browser, Slack), which talks to the platform server, which talks to the app backends. Below, the agent layer has AgentAPI on top, then execution and coordination (Claude Code, Codex and Gemini agents), then context management and storage (Actor-Gatherer)."><figcaption>The application layer runs the user interface, the platform server and the apps' backends. The agent layer runs the agents and manages their context with Actor-Gatherer.</figcaption></figure>
 
@@ -23,19 +22,20 @@ Galaxia has two layers:
   each app's backend.
 - **The agent layer** runs the agents. Every call between the two layers goes through **AgentAPI**. **Execution and
   coordination** runs agents on their harnesses and passes messages between them. **Context management and
-  storage** records events from every app in one log, and the group's **context policy** decides what goes into
-  each model call.
+  storage** records events from every app in one log, and manages context with Actor-Gatherer.
 
 Galaxia currently ships:
 
 - **Harnesses:** Claude Code, Codex, Antigravity, OpenCode and Pi, each a class in
   [`galaxia/agents/execution/harnesses/`](https://github.com/galaxia-hq/Galaxia/tree/main/galaxia/agents/execution/harnesses)
   that says how Galaxia starts it and reads its messages.
-- **Apps:** Files, Notes, Browser, LaTeX Editor, DocWriter, Paper news, Slack and Terminal, each a repository of its
-  own under [github.com/galaxia-hq](https://github.com/galaxia-hq), installed by Galaxia's first start. Chat, the
-  list of actors, the new tab's page and Settings are Galaxia's own.
-- **Context policy:** `proactive_context_manager`, which builds earlier history into sections in the background, and
-  adds what the group's other actors were asked and what changed in the files an actor works on.
+- **Apps:** Files, Notes, Browser, LaTeX Editor, DocWriter, Paper news, Slack and Terminal (see
+  [The apps](quickstart.md#the-apps)), each a repository of its own under
+  [github.com/galaxia-hq](https://github.com/galaxia-hq), installed by Galaxia's first start. Chat, the list of
+  actors, the new tab's page and Settings are Galaxia's own. You can write apps of your own and install them the same
+  way, or use Galaxia's agents from an app you run outside it (see
+  [Apps Galaxia did not start](developers/writing-an-app.md#apps-galaxia-did-not-start)).
+- **Context policy:** `proactive_context_manager`, Actor-Gatherer's policy.
 
 Galaxia is extensible: you can write apps, add harnesses and write your own context policies. See
 [For developers](#for-developers).

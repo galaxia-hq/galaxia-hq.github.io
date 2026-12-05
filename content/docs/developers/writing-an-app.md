@@ -221,8 +221,38 @@ stdout for the protocol, so any later `print` (yours, a library's or a child pro
 `<home>/apps/notepad/log`.
 
 The backend's child processes inherit neither the connection nor the platform's mark, so a child process that imports
-`galaxia_app` is not an app. Calling `connect()` in a process that the platform did not start raises `GalaxiaError`
-with kind `not_started`. Test your backend with `FakeGalaxia` instead (see [Testing](#testing)).
+`galaxia_app` is not an app: its `connect()` raises `GalaxiaError` with kind `not_started`. Test your backend with
+`FakeGalaxia` (see [Testing](#testing)).
+
+### Apps Galaxia did not start
+
+An app doesn't have to be installed in Galaxia. The same program, run by you (a script, a desktop app, a program on
+another machine), connects to the Galaxia it finds and works as an installed app does: agents get its tools, its
+instance opens in the platform, and it can message agents. So any app you build can use Galaxia's agents, with the
+context of everything else the user does in Galaxia, without running agents or managing their context itself.
+
+```python
+from galaxia_app import connect
+
+galaxia = connect()                      # its app.toml from the folder it runs in; the Galaxia of ~/.galaxia
+galaxia = connect(url="http://127.0.0.1:4200", manifest="path/to/app.toml", group="research")
+```
+
+- **Where Galaxia is:** `url`, else `GALAXIA_URL`, else the home's `run/address.json` (in `$GALAXIA_HOME`, else
+  `~/.galaxia`).
+- **Who it is:** its manifest (`manifest`: a dict, an `app.toml` or its folder; else `GALAXIA_MANIFEST`, else
+  `./app.toml`). Its `[backend]` may be left out, since the program is its own backend.
+- **Where it opens:** in `group` (else `GALAXIA_GROUP`, else the group `galaxia claude` starts in), on `folder` for an
+  app opened per folder, and its window filed in the folder of the list that `place` names (else `GALAXIA_PLACE`).
+- **Its own window:** an app with a window of its own says so (`connect(window=True)`) and brings it forward when the
+  user asks to see it (`@galaxia.instances.on_show`). With `connect(launch=True)`, Galaxia can start it again, the
+  way it was started, when the user asks to see it while it isn't running.
+- **Without Galaxia:** with no Galaxia running, or its connection lost, the program goes on. Its calls raise `Gone`,
+  `galaxia.connected` says so, and it connects again by itself, keeping its handlers. Galaxia keeps its manifest, so
+  while it isn't running its tools still show to agents, and answer that it isn't running.
+
+Its `[[schedules]]` run on its own clock, connected or not. `galaxia.run()` returns once you call `galaxia.close()`.
+An installed app's name is refused: uninstall that app, or name yours differently.
 
 ### Calls
 
