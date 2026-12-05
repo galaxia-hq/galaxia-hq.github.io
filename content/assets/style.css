@@ -106,20 +106,20 @@ figure.full img { max-width: none; }
 main code { font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   font-size: 0.875em; background: var(--code-bg); border-radius: 0.25rem; padding: 0.1em 0.3em; overflow-wrap: anywhere; }
 main a code { background: none; padding: 0; }
-main.post pre { font-size: 0.85em; line-height: 1.4; color: var(--code-text); background: var(--code-bg);
+:is(main.post, main.doc) pre { font-size: 0.85em; line-height: 1.4; color: var(--code-text); background: var(--code-bg);
   border: 1px solid var(--code-border); border-radius: 0.25rem; padding: 1rem; overflow-x: auto; margin: 1.5em 0; }
-main.post pre code { color: inherit; background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal;
+:is(main.post, main.doc) pre code { color: inherit; background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal;
   white-space: pre; }
-main.post .highlight pre { margin: 1.5em 0; }
+:is(main.post, main.doc) .highlight pre { margin: 1.5em 0; }
 /* tables */
-main.post table { display: block; overflow-x: auto; border-collapse: collapse; width: 100%; margin: 0 0 1.2em;
+:is(main.post, main.doc) table { display: block; overflow-x: auto; border-collapse: collapse; width: 100%; margin: 0 0 1.2em;
   font: 0.92rem/1.5 Inter, system-ui, sans-serif; }
-main.post th, main.post td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid var(--table-line); }
-main.post th ~ th, main.post td ~ td { border-left: 1px solid var(--table-inner); }
-main.post thead tr { background: var(--table-head); border-bottom: 2px solid var(--table-rule); }
-main.post th { font-weight: 600; color: var(--fg); border-bottom: 0; }
-main.post tbody tr:nth-child(odd) { background: var(--table-odd); }
-main.post tbody tr:nth-child(even) { background: var(--table-even); }
+:is(main.post, main.doc) th, :is(main.post, main.doc) td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid var(--table-line); }
+:is(main.post, main.doc) th ~ th, :is(main.post, main.doc) td ~ td { border-left: 1px solid var(--table-inner); }
+:is(main.post, main.doc) thead tr { background: var(--table-head); border-bottom: 2px solid var(--table-rule); }
+:is(main.post, main.doc) th { font-weight: 600; color: var(--fg); border-bottom: 0; }
+:is(main.post, main.doc) tbody tr:nth-child(odd) { background: var(--table-odd); }
+:is(main.post, main.doc) tbody tr:nth-child(even) { background: var(--table-even); }
 
 /* the top bar: Galaxia's mark and name, and the site's links */
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; height: 56px;
@@ -204,3 +204,22 @@ main.home { max-width: 760px; margin: 0 auto; padding: 64px 20px 80px; }
 .card a:hover h3 { color: var(--accent); }
 .card .summary { margin: 0 0 8px; }
 .card .by { font: 0.88rem Inter, system-ui, sans-serif; color: var(--muted); margin: 0; }
+
+/* a docs page: every docs page in the side navigation, the open one's sections under it, and its text in Inter */
+main.doc { max-width: 860px; margin: 0; padding: 36px 40px 80px; min-width: 0; font: 16px/1.65 Inter, system-ui, sans-serif; }
+main.doc h1 { text-align: left; font-size: 2.1rem; margin: 0 0 20px; }
+main.doc h2 { font-size: 1.5rem; margin: 52px 0 14px; padding-top: 4px; }
+main.doc h3 { font-size: 1.15rem; margin: 34px 0 10px; }
+main.doc h4 { font-size: 1rem; color: var(--fg); margin: 24px 0 8px; }
+main.doc h2, main.doc h3, main.doc h4 { scroll-margin-top: 72px; }
+main.doc h1 + p, main.doc h1 + h2 { margin-top: 0; }
+main.doc ul, main.doc ol { padding-left: 1.3em; margin: 0 0 1.1em; }
+main.doc li { margin-bottom: 0.35em; }
+main.doc td code { white-space: nowrap; }
+main.doc footer { text-align: left; }
+.sidebar .side-label { margin: 22px 0 4px; padding: 0 10px; font: 600 0.72rem Inter, system-ui, sans-serif; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); }
+.sidebar .side-group.current > a { color: var(--accent); background: var(--tag); font-weight: 600; }
+.sidebar .on-page { margin: 2px 0 8px 10px; padding-left: 8px; border-left: 1px solid var(--line); }
+.sidebar .on-page a { padding: 3px 10px; font-size: 0.85rem; }
+@media (max-width: 900px) { main.doc { padding: 24px 16px 64px; } }

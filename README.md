@@ -1,7 +1,7 @@
 # galaxia-hq.github.io
 
-Galaxia's website and blog, at https://galaxia-hq.github.io/. MkDocs builds it from `content/` with the theme in
-`site_build/theme/`; `site_build/hooks.py` makes it a blog.
+Galaxia's website, blog and docs, at https://galaxia-hq.github.io/. MkDocs builds it from `content/` with the
+theme in `site_build/theme/`; `site_build/hooks.py` makes the blog and the docs' navigation.
 
 ## Write a post
 
@@ -14,6 +14,16 @@ Galaxia's website and blog, at https://galaxia-hq.github.io/. MkDocs builds it f
 
 `##` headings are the post's sections in its side navigation, and `###` headings are their subsections.
 Authors and logos are listed once, in `mkdocs.yml` under `extra`, and posts name them by key.
+
+## Write a docs page
+
+1. Add a Markdown file under `content/docs/` (developers' pages are in `content/docs/developers/`). Its front
+   matter needs only a `title`, which the page prints as its heading, so the text starts with no `#` heading.
+2. List it under `Docs` in `mkdocs.yml`'s `nav`. The order there is the order of the docs' side navigation, and
+   a nested list is a group of pages under its name, such as *For developers*.
+
+The open page's `##` headings are listed under it in the side navigation. Link to another page by its file,
+`[Quick start](../quickstart.md)`; the build fails on a link to a page that doesn't exist.
 
 ## Preview
 

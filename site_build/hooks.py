@@ -88,6 +88,8 @@ def _post(file, slug, body, meta, config):
 def on_page_markdown(markdown, page, config, files):
     if POST_PATH.fullmatch(page.file.src_uri):
         page.meta.setdefault("template", "post.html")
+    elif page.file.src_uri.startswith("docs/"):
+        page.meta.setdefault("template", "docs.html")
     return markdown
 
 
@@ -98,7 +100,24 @@ def on_page_context(context, page, config, nav):
             context["post"] = post
             context["newer"] = posts[index - 1] if index > 0 else None
             context["older"] = posts[index + 1] if index + 1 < len(posts) else None
+    docs = next((item for item in nav.items if item.is_section and item.title == "Docs"), None)
+    context["docs"] = docs
+    if docs and page.file.src_uri.startswith("docs/"):
+        pages = list(_pages(docs))
+        index = next((i for i, other in enumerate(pages) if other.url == page.url), None)
+        if index is not None:
+            context["docs_previous"] = pages[index - 1] if index > 0 else None
+            context["docs_next"] = pages[index + 1] if index + 1 < len(pages) else None
     return context
+
+
+def _pages(section):
+    """The docs' pages in the order of their navigation, through its groups."""
+    for item in section.children:
+        if item.is_section:
+            yield from _pages(item)
+        elif item.is_page:
+            yield item
 
 
 def on_post_build(config):

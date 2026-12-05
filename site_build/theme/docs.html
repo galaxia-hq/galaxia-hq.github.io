@@ -1,0 +1,60 @@
+{#- A docs page: every docs page in the side navigation, in nav's order and groups, with the open page's sections
+    (## headings) under it; the page's title and text; and links to the docs pages before and after it. -#}
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.site_name }} docs{% endblock %}
+{% block menu %}
+  <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+{%- endblock %}
+{% block body %}
+{% macro entry(item) -%}
+  {%- if item.is_section %}
+    <p class="side-label">{{ item.title }}</p>
+    {%- for child in item.children %}{{ entry(child) }}{% endfor %}
+  {%- elif item.is_page %}
+    <p class="side-group{% if item.url == page.url %} current{% endif %}"><a href="{{ item.url | url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a></p>
+    {%- if item.url == page.url and page.toc | length %}
+    <ul class="on-page">
+      {%- for section in page.toc %}
+      <li><a href="{{ section.url }}">{{ section.title }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  {%- endif %}
+{%- endmacro %}
+<div class="docs-layout">
+<aside class="sidebar" id="sidebar">
+  <nav aria-label="Documentation">
+  {%- for item in docs.children %}{{ entry(item) }}{% endfor %}
+  </nav>
+</aside>
+<main class="doc">
+  <h1>{{ page.title }}</h1>
+{{ page.content }}
+  {%- if docs_previous or docs_next %}
+  <nav class="post-nav" aria-label="Docs pages">
+    {%- if docs_previous %}<a class="newer" href="{{ docs_previous.url | url }}"><span>Previous</span>{{ docs_previous.title }}</a>{% endif %}
+    {%- if docs_next %}<a class="older" href="{{ docs_next.url | url }}"><span>Next</span>{{ docs_next.title }}</a>{% endif %}
+  </nav>
+  {%- endif %}
+  {% include "footer.html" %}
+</main>
+</div>
+<script>
+(function () {
+  var side = document.getElementById('sidebar'), menu = document.getElementById('menu');
+  function setOpen(open) { side.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); }
+  menu.onclick = function () { setOpen(!side.classList.contains('open')); };
+  side.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  // The section being read is marked in the side navigation.
+  var links = {}; side.querySelectorAll('.on-page a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var heads = Array.prototype.filter.call(document.querySelectorAll('main h2[id]'), function (h) { return links[h.id]; });
+  function spy() {
+    var cur = null;
+    for (var i = 0; i < heads.length; i++) { if (heads[i].getBoundingClientRect().top <= 90) cur = heads[i]; else break; }
+    side.querySelectorAll('.on-page a.active').forEach(function (a) { a.classList.remove('active'); });
+    if (cur) links[cur.id].classList.add('active');
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+})();
+</script>
+{% endblock %}

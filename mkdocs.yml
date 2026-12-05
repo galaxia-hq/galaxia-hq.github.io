@@ -1,6 +1,7 @@
-# The Galaxia site and blog (https://galaxia-hq.github.io/), built from content/ by MkDocs with the
-# theme in site_build/theme/ and the blog's logic in site_build/hooks.py. Each post is a folder,
-# content/posts/<slug>/index.md, with its figures beside it; see README.md for how to write one.
+# The Galaxia site, blog and docs (https://galaxia-hq.github.io/), built from content/ by MkDocs with
+# the theme in site_build/theme/ and the blog's and docs' logic in site_build/hooks.py. Each post is a
+# folder, content/posts/<slug>/index.md, with its figures beside it; each docs page is a file in
+# content/docs/, listed under Docs in `nav` below. README.md says how to write either.
 # .github/workflows/site.yml builds the site on every pull request and deploys it on a push to main.
 site_name: Galaxia
 site_url: https://galaxia-hq.github.io/
@@ -13,8 +14,20 @@ theme:
   name: null
   custom_dir: site_build/theme
   static_templates: []
+# The docs' pages, in the order of their side navigation; a nested list is a group of pages under its name.
 nav:
-  - index.md
+  - Home: index.md
+  - Docs:
+      - docs/index.md
+      - docs/quickstart.md
+      - For developers:
+          - docs/developers/writing-an-app.md
+          - docs/developers/typescript-backends.md
+          - docs/developers/panel-kit.md
+          - docs/developers/testing-an-app.md
+          - docs/developers/app-protocol.md
+          - docs/developers/harnesses.md
+          - docs/developers/developing-galaxia.md
 not_in_nav: |
   /posts/**
 plugins: []

@@ -21,7 +21,10 @@
   {%- block menu %}{% endblock %}
   <a class="brand" href="{{ base_url }}/"><img src="{{ base_url }}/assets/logo.svg" alt="" width="26" height="26">{{ config.site_name }}</a>
   <nav class="topnav" aria-label="Site">
-    <a href="{{ base_url }}/"{% if page and page.is_homepage %} aria-current="page"{% endif %}>Blog</a><a href="{{ config.extra.github }}">GitHub</a>
+    {%- set where = page.file.src_uri if page else "" %}
+    <a href="{{ base_url }}/"{% if page and (page.is_homepage or where.startswith("posts/")) %} aria-current="page"{% endif %}>Blog</a>
+    {%- if docs %}<a href="{{ base_url }}/docs/"{% if where.startswith("docs/") %} aria-current="page"{% endif %}>Docs</a>{% endif %}
+    <a href="{{ config.extra.github }}">GitHub</a>
   </nav>
 </div>
 {% block body %}{% endblock %}
