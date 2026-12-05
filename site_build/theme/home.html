@@ -1,14 +1,20 @@
-{#- The home page (content/index.md): Galaxia's mark, name and the page's own text, then every post, newest first. -#}
+{#- The home page (content/index.md): Galaxia's mark, its name and tagline (the page's `tagline`) on one line, links
+    to its code, docs and GitHub, then the page's own text, and every post, newest first. -#}
 {% extends "base.html" %}
 {% block body %}
 <main class="home">
   <header class="hero">
-    <img class="hero-mark" src="{{ base_url }}/assets/logo.svg" alt="" width="84" height="84">
-    <h1>{{ config.site_name }}</h1>
-    <div class="hero-text">{{ page.content }}</div>
+    <img class="hero-mark" src="{{ base_url }}/assets/hero.svg" alt="" width="720" height="190">
+    <h1>{{ config.site_name }}{% if page.meta.tagline %}: {{ page.meta.tagline }}{% endif %}</h1>
+    <p class="hero-links">
+      {%- if config.extra.code %}<a href="{{ config.extra.code }}">Code</a>{% endif %}
+      {%- if docs %}<a href="{{ base_url }}/docs/">Docs</a>{% endif %}
+      <a href="{{ config.extra.github }}">GitHub</a>
+    </p>
   </header>
+  <div class="intro">{{ page.content }}</div>
   <section class="post-list" aria-labelledby="posts-heading">
-    <h2 id="posts-heading">Posts</h2>
+    <h2 id="posts-heading">Blog Posts</h2>
     {%- for post in posts %}
     <article class="card">
       <a href="{{ base_url }}/{{ post.url }}">
