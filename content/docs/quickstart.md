@@ -2,8 +2,8 @@
 title: Quick start
 ---
 
-This page takes you from nothing to an agent working in Galaxia: install it, start it, and give an agent its first
-task.
+This page takes you from nothing to an agent working in Galaxia: install it, set the Gatherer's model, start it,
+and give an agent its first task.
 
 ## What you need
 
@@ -13,6 +13,7 @@ task.
 - Git.
 - At least one coding agent, installed and signed in: Claude Code, Codex, Antigravity, OpenCode or Pi. Galaxia
   runs the ones it finds on your machine.
+  Antigravity also needs `GEMINI_API_KEY` set, since Galaxia runs it on Gemini's API.
 
 ## Install
 
@@ -29,6 +30,27 @@ coding agent. `node build.mjs` builds the page; if you skip it, Galaxia builds t
 
 The commands below assume `galaxia` is on your `PATH`. Run `source .venv/bin/activate` first, or call
 `.venv/bin/galaxia` instead.
+
+## Set the Gatherer's model
+
+The Gatherer uses an LLM to decide what context each actor gets, so you must set the model it uses. Until you do,
+the Gatherer's calls fail. It can be a coding agent, running on your own Claude or ChatGPT login:
+
+```sh
+galaxia config model claude-code/sonnet     # runs Claude Code for the Gatherer
+galaxia config model codex/gpt-6-sol        # runs Codex; needs: pip install -e ".[codex]"
+```
+
+Or any other model, named as `provider/model` and called through
+[LiteLLM](https://docs.litellm.ai/docs/providers), with that provider's API key set:
+
+```sh
+galaxia config model gemini/gemini-3.8-flash    # the key from GEMINI_API_KEY
+export GEMINI_API_KEY=...
+```
+
+`galaxia config model` alone shows the model that is set. You can also set it in Settings, under **Gatherer
+model**, once Galaxia is running.
 
 ## Start Galaxia
 
@@ -85,7 +107,7 @@ Closing the terminal only detaches it: the actor keeps working, and it is in the
 | `galaxia stop --all` | Stops everything, actors included. |
 | `galaxia update` | Updates Galaxia to its repository's newer commits. It first says what will change, and what restarting will close, then runs the tests the change can affect, then updates. |
 
-Run `galaxia --help` for every command.
+Run `galaxia --help` for every command, or see [The `galaxia` command](cli.md).
 
 ## Next steps
 

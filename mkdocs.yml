@@ -20,6 +20,7 @@ nav:
   - Docs:
       - docs/index.md
       - docs/quickstart.md
+      - docs/cli.md
       - For developers:
           - docs/developers/writing-an-app.md
           - docs/developers/typescript-backends.md
