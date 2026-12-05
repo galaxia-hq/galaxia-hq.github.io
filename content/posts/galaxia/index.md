@@ -4,7 +4,6 @@ date: 2026-12-04
 summary: "Omniscient agents ease the burden of specification by inferring what users mean from everything they have done, in any application and with any agent. Galaxia is an open-source platform for them, built on Actor-Gatherer."
 authors: [sepanta, kerem, asim, alvin, joey, aditya]
 logos: [berkeley, epic, sky]
-draft: true
 ---
 
 <figure class="wide full" id="fig-1"><img src="figures/overview.png" alt="Left: Slack, Chat and Browser each run their own agent with its own context, and the user uses each one separately. Right: in Galaxia, the user uses all applications (Chat, Notes, Browser, Slack), which connect to an agent layer of persistent agents sharing one context."><figcaption><b>Figure 1.</b> Left: each app has its own agent and context. Right: in Galaxia, persistent agents share context and can interact with all apps through a unified interface.</figcaption></figure>
