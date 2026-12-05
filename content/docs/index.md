@@ -34,7 +34,8 @@ Galaxia currently ships:
   [github.com/galaxia-hq](https://github.com/galaxia-hq), installed by Galaxia's first start. Chat, the list of
   actors, the new tab's page and Settings are Galaxia's own. You can write apps of your own and install them the same
   way, or use Galaxia's agents from an app you run outside it (see
-  [Apps Galaxia did not start](developers/writing-an-app.md#apps-galaxia-did-not-start)).
+  [Apps Galaxia did not start](developers/writing-an-app.md#apps-galaxia-did-not-start), and the example
+  [Messenger](https://github.com/galaxia-hq/Galaxia/tree/main/examples/messenger)).
 - **Context policy:** `proactive_context_manager`, Actor-Gatherer's policy.
 
 Galaxia is extensible: you can write apps, add harnesses and write your own context policies. See

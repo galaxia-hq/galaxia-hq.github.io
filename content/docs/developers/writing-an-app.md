@@ -238,6 +238,10 @@ galaxia = connect()                      # its app.toml from the folder it runs 
 galaxia = connect(url="http://127.0.0.1:4200", manifest="path/to/app.toml", group="research")
 ```
 
+For a whole example, see [Messenger](https://github.com/galaxia-hq/Galaxia/tree/main/examples/messenger), in
+Galaxia's repository: a messaging app with its own page, where you write to your agents and they answer. Its README
+says how to run it.
+
 - **Where Galaxia is:** `url`, else `GALAXIA_URL`, else the home's `run/address.json` (in `$GALAXIA_HOME`, else
   `~/.galaxia`).
 - **Who it is:** its manifest (`manifest`: a dict, an `app.toml` or its folder; else `GALAXIA_MANIFEST`, else
