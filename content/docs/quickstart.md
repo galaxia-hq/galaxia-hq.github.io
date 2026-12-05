@@ -87,7 +87,7 @@ Type what you want done and press Enter (Shift+Enter starts a new line). The act
 left, and you can follow it and keep talking to it in its Chat. If the list has no group yet, make one with the
 folder button at the top of the list first.
 
-<figure class="wide"><img src="../figures/new-actor.png" alt="A new tab: the box Message a new actor, holding a request to plan a release on a Notes page and do its first to-do, with In catalogue, Directory /tmp/catalogue and On Claude Code under it; below, buttons to open Browser, DocWriter, Files, LaTeX Editor, Notes, Paper news, Slack and Terminal."><figcaption>A new tab. The buttons under the box open an app on its own.</figcaption></figure>
+<figure class="wide"><picture><source media="(prefers-color-scheme: dark)" srcset="../figures/new-actor-dark.png"><img src="../figures/new-actor.png" alt="A new tab: the box Message a new actor, holding a request to plan a release on a Notes page and do its first to-do, with In catalogue, Directory /tmp/catalogue and On Claude Code under it; below, buttons to open Browser, DocWriter, Files, LaTeX Editor, Notes, Paper news, Slack and Terminal."></picture><figcaption>A new tab. The buttons under the box open an app on its own.</figcaption></figure>
 
 You can also start an actor from a terminal. It works in the folder you run the command in, and your terminal is
 attached to it:
@@ -109,7 +109,7 @@ and show it in Files. It made the Notes page and ticked the to-do it did. Once F
 `catalogue.py` there at line 33, where its new function starts, and Files marks the lines it changed with its avatar.
 Its replies link to the page and the file, and each link opens the app at what it names.
 
-<figure class="wide full"><a href="../figures/work-across-apps.png"><img src="../figures/work-across-apps.png" alt="Galaxia with one task open: on the left, the list with the group catalogue, its actor and the apps Notes and Files; top middle, Notes showing the page Release 0.2 with three to-dos, the first ticked; top right, Files showing catalogue.py at line 33, where the actor's new function by_author starts, its changes marked with its avatar; below, the actor's Chat: the request and its reply linking to the Notes page and catalogue.py, then a request to show by_author in Files and its answer."></a><figcaption>One task: the actor's Chat, with the Notes page it made and Files showing its change.</figcaption></figure>
+<figure class="wide full"><a href="../figures/work-across-apps.png"><picture><source media="(prefers-color-scheme: dark)" srcset="../figures/work-across-apps-dark.png"><img src="../figures/work-across-apps.png" alt="Galaxia with one task open: on the left, the list with the group catalogue, its actor and the apps Notes and Files; top middle, Notes showing the page Release 0.2 with three to-dos, the first ticked; top right, Files showing catalogue.py at line 33, where the actor's new function by_author starts, its changes marked with its avatar; below, the actor's Chat: the request and its reply linking to the Notes page and catalogue.py, then a request to show by_author in Files and its answer."></picture></a><figcaption>One task: the actor's Chat, with the Notes page it made and Files showing its change.</figcaption></figure>
 
 It works the other way too: you can point an actor at something in an app without copying it into a message, such
 as a line of Notes, text selected in Files, or an element of a page in the Browser. And actors in the same group
