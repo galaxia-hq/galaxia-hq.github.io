@@ -1,0 +1,9 @@
+{#- A page that is neither the home page nor a post: its text in the post's column, without a side navigation. -#}
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.site_name }}{% endblock %}
+{% block body %}
+<main class="post single">
+{{ page.content }}
+{% include "footer.html" %}
+</main>
+{% endblock %}

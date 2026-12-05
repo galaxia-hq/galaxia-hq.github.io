@@ -1,0 +1,30 @@
+{#- The home page (content/index.md): Galaxia's mark, name and the page's own text, then every post, newest first. -#}
+{% extends "base.html" %}
+{% block body %}
+<main class="home">
+  <header class="hero">
+    <img class="hero-mark" src="{{ base_url }}/assets/logo.svg" alt="" width="84" height="84">
+    <h1>{{ config.site_name }}</h1>
+    <div class="hero-text">{{ page.content }}</div>
+  </header>
+  <section class="post-list" aria-labelledby="posts-heading">
+    <h2 id="posts-heading">Posts</h2>
+    {%- for post in posts %}
+    <article class="card">
+      <a href="{{ base_url }}/{{ post.url }}">
+        <p class="meta"><time datetime="{{ post.date.isoformat() }}">{{ post.date_text }}</time> · {{ post.minutes }} min read
+          {%- if post.draft %} <span class="draft">Draft</span>{% endif %}</p>
+        <h3>{{ post.title }}</h3>
+        <p class="summary">{{ post.summary }}</p>
+        {%- if post.authors %}
+        <p class="by">{% for author in post.authors %}{{ author.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+        {%- endif %}
+      </a>
+    </article>
+    {%- else %}
+    <p class="meta">No posts yet.</p>
+    {%- endfor %}
+  </section>
+  {% include "footer.html" %}
+</main>
+{% endblock %}

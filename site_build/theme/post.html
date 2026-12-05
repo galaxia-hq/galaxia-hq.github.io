@@ -1,0 +1,101 @@
+{#- A post: its sections (## and ###) as a side navigation, its header from the front matter, its text,
+    and links to the posts before and after it. -#}
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ config.site_name }}{% endblock %}
+{% block description %}{{ post.summary }}{% endblock %}
+{% block menu %}
+  {%- set has_toc = page.toc | length > 0 %}
+  {%- if has_toc %}
+  <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+  {%- endif %}
+{%- endblock %}
+{% block body %}
+{%- set has_toc = page.toc | length > 0 %}
+<div class="docs-layout{% if not has_toc %} no-toc{% endif %}">
+{%- if has_toc %}
+<aside class="sidebar" id="sidebar">
+  <a class="all-posts" href="{{ base_url }}/">&larr; All posts</a>
+  <nav aria-label="This post">
+  {%- for section in page.toc %}
+    <p class="side-group"><a href="{{ section.url }}">{{ section.title }}</a></p>
+    {%- if section.children %}
+    <ul>
+    {%- for sub in section.children %}
+      <li><a href="{{ sub.url }}">{{ sub.title }}</a></li>
+    {%- endfor %}
+    </ul>
+    {%- endif %}
+  {%- endfor %}
+  </nav>
+</aside>
+{%- endif %}
+<main class="post">
+  <header>
+    {%- if post.draft %}
+    <p class="draft-note"><span class="draft">Draft</span> Only the local preview shows it; the site leaves it out until <code>draft: true</code> is removed.</p>
+    {%- endif %}
+    <p class="meta"><time datetime="{{ post.date.isoformat() }}">{{ post.date_text }}</time> · {{ post.minutes }} min read</p>
+    <h1>{{ post.title }}</h1>
+    {%- if post.authors %}
+    <p class="authors">
+      {%- for author in post.authors %}
+      {%- if author.url %}<a href="{{ author.url }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}{% if not loop.last %}, {% endif %}
+      {%- endfor %}</p>
+    {%- endif %}
+    {%- if post.logos %}
+    <p class="logos">
+      {%- for logo in post.logos %}
+      <a href="{{ logo.url }}"><picture>{% if logo.dark %}<source srcset="{{ base_url }}/{{ logo.dark }}" media="(prefers-color-scheme: dark)">{% endif %}<img src="{{ base_url }}/{{ logo.src }}" alt="{{ logo.alt }}" style="height: {{ logo.height }}px"{% if logo.invert %} class="invert-dark"{% endif %}></picture></a>
+      {%- endfor %}
+    </p>
+    {%- endif %}
+    {%- if post.original_url %}
+    <p class="original">First published at <a href="{{ post.original_url }}">{{ post.original_url | replace("https://", "") | trim("/") }}</a></p>
+    {%- endif %}
+  </header>
+{{ page.content }}
+  {%- if newer or older %}
+  <nav class="post-nav" aria-label="More posts">
+    {%- if newer %}<a class="newer" href="{{ base_url }}/{{ newer.url }}"><span>Newer</span>{{ newer.title }}</a>{% endif %}
+    {%- if older %}<a class="older" href="{{ base_url }}/{{ older.url }}"><span>Older</span>{{ older.title }}</a>{% endif %}
+  </nav>
+  {%- endif %}
+  {% include "footer.html" %}
+</main>
+</div>
+{%- if has_toc %}
+<script>
+(function () {
+  var side = document.getElementById('sidebar'), menu = document.getElementById('menu');
+  function setOpen(open) { side.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); }
+  menu.onclick = function () { setOpen(!side.classList.contains('open')); };
+  side.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  // Each section's list of subsections collapses under a toggle; the section being read opens itself.
+  side.querySelectorAll('.side-group').forEach(function (g) {
+    var list = g.nextElementSibling;
+    if (!list || list.tagName !== 'UL') return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'caret'; btn.setAttribute('aria-label', 'Show or hide subsections');
+    g.insertBefore(btn, g.firstChild);
+    function set(open) { list.hidden = !open; btn.setAttribute('aria-expanded', open); g.classList.toggle('expanded', open); }
+    btn.onclick = function () { set(list.hidden); };
+    g.querySelector('a').addEventListener('click', function () { set(true); });
+    g.setOpen = set; set(false);
+  });
+  var links = {}; side.querySelectorAll('nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var openGroup = null;
+  var heads = Array.prototype.filter.call(document.querySelectorAll('main h2[id], main h3[id]'), function (h) { return links[h.id]; });
+  function spy() {
+    var cur = heads[0];
+    for (var i = 0; i < heads.length; i++) { if (heads[i].getBoundingClientRect().top <= 90) cur = heads[i]; else break; }
+    side.querySelectorAll('a.active').forEach(function (a) { a.classList.remove('active'); });
+    if (!cur) return;
+    var a = links[cur.id]; a.classList.add('active');
+    var list = a.closest('ul'), g = list ? list.previousElementSibling : a.closest('.side-group');
+    if (g && g !== openGroup && g.setOpen) { g.setOpen(true); openGroup = g; }
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+})();
+</script>
+{%- endif %}
+{% endblock %}

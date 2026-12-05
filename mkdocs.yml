@@ -1,0 +1,50 @@
+# The Galaxia site and blog (https://galaxia-hq.github.io/), built from content/ by MkDocs with the
+# theme in site_build/theme/ and the blog's logic in site_build/hooks.py. Each post is a folder,
+# content/posts/<slug>/index.md, with its figures beside it; see README.md for how to write one.
+# .github/workflows/site.yml builds the site on every pull request and deploys it on a push to main.
+site_name: Galaxia
+site_url: https://galaxia-hq.github.io/
+site_description: "Galaxia runs your coding agents and the apps around them, with one shared context."
+docs_dir: content
+site_dir: site
+use_directory_urls: true
+strict: true
+theme:
+  name: null
+  custom_dir: site_build/theme
+  static_templates: []
+nav:
+  - index.md
+not_in_nav: |
+  /posts/**
+plugins: []
+hooks:
+  - site_build/hooks.py
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - fenced_code
+  - footnotes
+  - codehilite:
+      css_class: highlight
+      guess_lang: false
+  - toc:
+      toc_depth: "2-3"
+extra:
+  css_version: 1
+  github: https://github.com/galaxia-hq
+  # Who writes posts: a post's front matter names them by these keys (authors: [sepanta, kerem]).
+  authors:
+    sepanta: {name: Sepanta Zeighami, url: "https://szeighami.github.io/"}
+    kerem: {name: Kerem Akillioglu, url: "https://keremakillioglu.github.io/"}
+    asim: {name: Asim Biswal, url: "https://abiswal2001.github.io/"}
+    alvin: {name: Alvin Cheung, url: "https://people.eecs.berkeley.edu/~akcheung/"}
+    joey: {name: Joseph E. Gonzalez, url: "https://people.eecs.berkeley.edu/~jegonzal/"}
+    aditya: {name: Aditya G. Parameswaran, url: "https://people.eecs.berkeley.edu/~adityagp/"}
+  # Logos a post may show under its authors (logos: [berkeley, epic, sky]); `dark` is the image for
+  # dark mode, `invert` turns a one-colour logo white there instead.
+  logos:
+    berkeley: {alt: UC Berkeley, url: "https://www.berkeley.edu/", src: assets/logos/berkeley.svg, height: 34, invert: true}
+    epic: {alt: EPIC Data Lab, url: "https://epic.berkeley.edu/", src: assets/logos/epic.png, dark: assets/logos/epic-dark.png, height: 38}
+    sky: {alt: Sky Computing Lab, url: "https://sky.cs.berkeley.edu/", src: assets/logos/sky-light.png, dark: assets/logos/sky.png, height: 33}

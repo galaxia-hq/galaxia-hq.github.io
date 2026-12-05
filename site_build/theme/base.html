@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ config.site_name }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ config.site_description }}{% endblock %}">
+{%- if page and page.canonical_url %}
+<link rel="canonical" href="{{ page.canonical_url }}">
+{%- endif %}
+<link rel="icon" href="{{ base_url }}/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ base_url }}/assets/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="{{ config.site_name }}" href="{{ base_url }}/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="{{ base_url }}/assets/style.css?v={{ config.extra.css_version }}">
+<link rel="stylesheet" href="{{ base_url }}/assets/highlight.css?v={{ config.extra.css_version }}">
+</head>
+<body>
+<div class="topbar">
+  {%- block menu %}{% endblock %}
+  <a class="brand" href="{{ base_url }}/"><img src="{{ base_url }}/assets/logo.svg" alt="" width="26" height="26">{{ config.site_name }}</a>
+  <nav class="topnav" aria-label="Site">
+    <a href="{{ base_url }}/"{% if page and page.is_homepage %} aria-current="page"{% endif %}>Blog</a><a href="{{ config.extra.github }}">GitHub</a>
+  </nav>
+</div>
+{% block body %}{% endblock %}
+</body>
+</html>
