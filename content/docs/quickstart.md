@@ -5,17 +5,10 @@ title: Quick start
 This page takes you from nothing to an agent working in Galaxia: install it, set the Gatherer's model, start it,
 and give an agent its first task.
 
-## What you need
-
-- macOS or Linux.
-- Python 3.11 or newer.
-- Node.js 22.13 or newer. Galaxia builds its page with it, using pnpm through Corepack, which comes with Node.
-- Git.
-- At least one coding agent, installed and signed in: Claude Code, Codex, Antigravity, OpenCode or Pi. Galaxia
-  runs the ones it finds on your machine.
-  Antigravity also needs `GEMINI_API_KEY` set, since Galaxia runs it on Gemini's API.
-
 ## Install
+
+<p class="reqs">Requires macOS or Linux, Python 3.11+, Node.js 22.13+ (the platform runs on it), git, and a coding
+agent you are signed in to: Claude Code, Codex, Antigravity (with <code>GEMINI_API_KEY</code> set), OpenCode or Pi.</p>
 
 ```sh
 git clone https://github.com/galaxia-hq/Galaxia.git
