@@ -1,7 +1,7 @@
 ---
 title: Easing the Burden of Specification with Omniscient Agents
 date: 2026-12-04
-summary: "Omniscient agents ease the burden of specification by inferring what users mean from everything they have done, in any application and with any agent. Galaxia is an open-source platform for them, built on Actor-Gatherer."
+summary: "Omniscient agents ease the burden of specification by inferring users' intent from overall context, obtained from users' prior interactions with any application and agent. Galaxia is an open-source platform for omniscient agents to interact with users and applications, built on the Actor-Gatherer framework."
 authors: [sepanta, kerem, asim, alvin, joey, aditya]
 logos: [berkeley, epic, sky]
 ---
