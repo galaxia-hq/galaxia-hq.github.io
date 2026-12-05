@@ -19,9 +19,9 @@ logos: [berkeley, epic, sky]
         <li><b>Agents as a service for applications.</b> Applications get persistent agents that already know the user's context, without running agents or managing context themselves.</li>
       </ul>
     </li>
-    <li><b>How can I build on Galaxia?</b> Galaxia is an open-source, extensible platform, available at <a href="https://github.com/ucbepic/actor-gatherer">github.com/ucbepic/actor-gatherer</a>. Applications can use its agent infrastructure to introduce new ways for users and agents to interact, without having to manage agent execution or context themselves. Developers can build new applications, customize agent interaction interfaces, and modify context management policies. All applications and agents benefit from the shared context infrastructure, enabling persistent agents to work across applications.</li>
+    <li><b>How can I build on Galaxia?</b> Galaxia is an open-source, extensible platform, available at <a class="inline" href="https://github.com/galaxia-hq/Galaxia">github.com/galaxia-hq/Galaxia</a>. Applications can use its agent infrastructure to introduce new ways for users and agents to interact, without having to manage agent execution or context themselves. Developers can build new applications, customize agent interaction interfaces, and modify context management policies. All applications and agents benefit from the shared context infrastructure, enabling persistent agents to work across applications.</li>
   </ul>
-  <p class="links"><a href="https://github.com/ucbepic/actor-gatherer">Code&nbsp;&rarr;</a><a href="../../docs/">Docs&nbsp;&rarr;</a></p>
+  <p class="links"><a href="https://github.com/galaxia-hq/Galaxia">Code&nbsp;&rarr;</a><a href="../../docs/">Docs&nbsp;&rarr;</a></p>
 </section>
 
 ## Burden of Specification and Omniscient Agents {#burden}
@@ -60,7 +60,7 @@ Together, Actor-Gatherer and Galaxia form the first layers of a stack for buildi
 
 ## Conclusion {#conclusion}
 
-By giving agents the context of every user interaction, Galaxia makes them more accurate and eases the burden of specification on users. Galaxia is open source at [github.com/ucbepic/actor-gatherer](https://github.com/ucbepic/actor-gatherer). It runs agents on existing harnesses such as Claude Code and Codex. You can extend Galaxia by building new apps to define new ways to interact with agents. It provides agents as a service to any app you build, and makes sure they always have the right context, including from other apps.
+By giving agents the context of every user interaction, Galaxia makes them more accurate and eases the burden of specification on users. Galaxia is open source at [github.com/galaxia-hq/Galaxia](https://github.com/galaxia-hq/Galaxia). It runs agents on existing harnesses such as Claude Code and Codex. You can extend Galaxia by building new apps to define new ways to interact with agents. It provides agents as a service to any app you build, and makes sure they always have the right context, including from other apps.
 
 ## References {#references}
 
