@@ -1,5 +1,6 @@
 ---
 title: Inside Galaxia
+outline: 3
 ---
 
 An app can also run inside Galaxia. Installed, its program becomes the app's **backend**, which Galaxia starts and keeps

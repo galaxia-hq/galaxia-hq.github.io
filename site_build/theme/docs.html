@@ -1,5 +1,5 @@
 {#- A docs page: every docs page in the side navigation, in nav's order and groups, with the open page's sections
-    (## headings) under it; the page's title and text; and links to the docs pages before and after it. -#}
+    (## headings) under it -- and theirs (### headings) under each, for a page whose front matter says `outline: 3`; the page's title and text; and links to the docs pages before and after it. -#}
 {% extends "base.html" %}
 {% block title %}{{ page.title }} · {{ config.site_name }} docs{% endblock %}
 {% block menu %}
@@ -15,7 +15,15 @@
     {%- if item.url == page.url and page.toc | length %}
     <ul class="on-page">
       {%- for section in page.toc %}
-      <li><a href="{{ section.url }}">{{ section.title }}</a></li>
+      <li><a href="{{ section.url }}">{{ section.title }}</a>
+        {%- if page.meta.outline == 3 and section.children %}
+        <ul class="on-page-sub">
+          {%- for sub in section.children %}
+          <li><a href="{{ sub.url }}">{{ sub.title }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </li>
       {%- endfor %}
     </ul>
     {%- endif %}
