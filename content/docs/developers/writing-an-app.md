@@ -9,11 +9,11 @@ any program you build can use Galaxia's agents, with the context of everything e
 running agents or managing their context itself.
 
 This page covers writing such an app: setting it up, how it works with agents, and then everything an app specifies.
-Two more pages cover what an app gains inside Galaxia, and only that:
+[Inside Galaxia](inside-galaxia.md) covers what an app gains inside Galaxia, and only that:
 
-- [Inside Galaxia: the backend](inside-the-backend.md): installed in Galaxia, the same program is started and kept
-  running by Galaxia.
-- [Inside Galaxia: the panel](inside-the-panel.md): the app shows a panel in Galaxia's own page, beside the agents'
+- [The backend](inside-galaxia.md#the-backend): installed in Galaxia, the same program is started and kept running by
+  Galaxia.
+- [The panel](inside-galaxia.md#the-panel): the app shows a panel in Galaxia's own page, beside the agents'
   conversations.
 
 The program can be written in Python or in TypeScript, and each example has a tab for each; the language you pick is
@@ -27,7 +27,7 @@ An app has up to three parts:
 |---|---|---|
 | The manifest, `app.toml` | What the app is, what it gives agents, and what it may do. | Always. |
 | The program | The app's code, in Python or TypeScript. Outside Galaxia it is a program you run; inside Galaxia it is the app's backend, which Galaxia runs. | For anything that runs on the computer, such as its tools. An app whose tools its panel answers needs none. |
-| The panel | A web page that Galaxia shows in a task. See [Inside Galaxia: the panel](inside-the-panel.md). | For anything the user sees in Galaxia. |
+| The panel | A web page that Galaxia shows in a task. See [Inside Galaxia: the panel](inside-galaxia.md#the-panel). | For anything the user sees in Galaxia. |
 
 The program and the panel use the same `galaxia` object, at protocol version 1.11. That object is defined once, as
 data, by Galaxia's app interface: every call, the wire format, the manifest's format, the capability rules, and test
@@ -39,7 +39,7 @@ vectors for them. [The app protocol](app-protocol.md) is its specification. The 
 - **TypeScript:** `@galaxia/app`, built on the protocol's core, `@galaxia/protocol`. For now it is a package in
   Galaxia's own workspace, so a program builds against a checkout of Galaxia.
 - **The panel:** the panel kit, which Galaxia serves to every panel. See
-  [The panel library](inside-the-panel.md#the-panel-library).
+  [The panel library](inside-galaxia.md#the-panel-library).
 
 Features marked (1.3), (1.4) and so on came in that version of the protocol. See [Protocol versions](#protocol-versions) for how
 to use a feature newer than the version your app asks for.
@@ -96,8 +96,8 @@ input_schema = { type = "object", properties = { text = { type = "string" }, cha
 ```
 
 Only `name` is required. [The manifest in full](#the-manifest-in-full) lists every key. An app installed in Galaxia
-adds a `[backend]` (see [Inside Galaxia: the backend](inside-the-backend.md)), and one with a panel adds a `[panel]`
-(see [Inside Galaxia: the panel](inside-the-panel.md)).
+adds a `[backend]` (see [Inside Galaxia: the backend](inside-galaxia.md#the-backend)), and one with a panel adds a `[panel]`
+(see [Inside Galaxia: the panel](inside-galaxia.md#the-panel)).
 
 ### The program
 
@@ -247,7 +247,7 @@ any other actor of its group, as Messenger does.
   which one, and `here` is bound to that instance. Don't give an argument of your own that name.
 
 A tool with `handled_by = "panel"` is answered by the panel, from what it shows: see
-[Tools the panel answers](inside-the-panel.md#tools-the-panel-answers).
+[Tools the panel answers](inside-galaxia.md#tools-the-panel-answers).
 
 ### What an app can do with agents
 
@@ -454,7 +454,7 @@ doesn't have is refused, not skipped.
 | `instructions_file` | The instructions in a file of the app's folder, in place of `instructions`. |
 | `[[tools]]` | A tool that agents call, named `<app>_<name>`: Messenger's `send` is `messenger_send`. `description` is what agents read about it, and `input_schema` is the JSON Schema of its arguments. `handled_by` says what answers it: `"backend"`, the default, meaning the program, or `"panel"`. See [Tools](#tools). |
 | `tools_file` | More tools, written by a build: a JSON list of `[[tools]]` tables, in a file of the app's folder. They come after the tools listed. |
-| `[[links]]` | A form of `ag://<app>/<path>` link that an agent can write in a reply, such as `ag://notepad/note/3`. A click on one opens the app there. `form` is its path: words, `<name>` for one segment, and a last `<name...>` for the rest of the path. `about` tells agents what the link means. `paths = true`, on the form `file/<path...>` alone, makes the app open a file's path that an agent writes with no app named. See [A window of its own](#a-window-of-its-own), and for a panel, [Intents, links and notices](inside-the-panel.md#intents-links-and-notices). |
+| `[[links]]` | A form of `ag://<app>/<path>` link that an agent can write in a reply, such as `ag://notepad/note/3`. A click on one opens the app there. `form` is its path: words, `<name>` for one segment, and a last `<name...>` for the rest of the path. `about` tells agents what the link means. `paths = true`, on the form `file/<path...>` alone, makes the app open a file's path that an agent writes with no app named. See [A window of its own](#a-window-of-its-own), and for a panel, [Intents, links and notices](inside-galaxia.md#intents-links-and-notices). |
 | `[[messages]]` | (1.10) The app's own messages to its agents, and how Chat draws them. See [Messages](#messages). |
 | `asked` | How the list shows what an agent was asked, when the app writes the agent's messages. In a message that holds `when`, it is the first group of `pattern`, a regular expression; in any other, it is `otherwise`. |
 
@@ -480,8 +480,8 @@ doesn't have is refused, not skipped.
 
 | Keys | Described in |
 |---|---|
-| `[backend]`, `[[schedules]]` | [Inside Galaxia: the backend](inside-the-backend.md) |
-| `[panel]`, `[[handles]]` | [Inside Galaxia: the panel](inside-the-panel.md) |
+| `[backend]`, `[[schedules]]` | [Inside Galaxia: the backend](inside-galaxia.md#the-backend) |
+| `[panel]`, `[[handles]]` | [Inside Galaxia: the panel](inside-galaxia.md#the-panel) |
 | `[[commands]]`, `[[menus]]`, `[[badges]]`, `[[status]]` | [Contributions](contributions.md) |
 | `[context_source]` | [Context sources](context-sources.md) |
 | `[executor]` | [Executors](executors.md) |
@@ -529,8 +529,8 @@ as `@galaxia/app`'s types), so your editor shows each call's parameters, types a
 | `notices` | `send` and `clear`: notifications to the user. Needs capability `notify`. |
 | `instances` | (1.3) `close`: the app ends the instance itself, as when the user closes one |
 | `settings` | `get` |
-| `panels` | `tell` and `count`, for an app with a panel. See [Inside Galaxia: the panel](inside-the-panel.md#the-programs-side). |
-| `docs` | The files shared live, edited by the user, the agents and the app together. Needs capability `docs`. See [An editor of the shared files](inside-the-panel.md#an-editor-of-the-shared-files). |
+| `panels` | `tell` and `count`, for an app with a panel. See [Inside Galaxia: the panel](inside-galaxia.md#the-programs-side). |
+| `docs` | The files shared live, edited by the user, the agents and the app together. Needs capability `docs`. See [An editor of the shared files](inside-galaxia.md#an-editor-of-the-shared-files). |
 | `edits` | (1.6) `check`: whether an agent may change a file now, by the same edit guard its own edit tools are held to. Ask it before changing a file for an agent. |
 | `machines` | (1.6) `port`: a port of the instance's machine, or of another, reachable from here. Needs capability `machines`. |
 | `badges` | (1.4) `set`: see [Contributions](contributions.md). |
@@ -598,8 +598,8 @@ These are all the handlers a program can register. Each is given `here`, the ins
 | `edits.guard` | `fn(here, path, caller)`, returning why the agent must not edit the file, or nothing | An agent is about to edit a file with its own tools. Needs capability `edit_guard`. |
 | `takes_over` | `fn(instance)`, returning how much it wants the instance | An instance of an app it `replaces` is open. |
 | `commands.handle(name)` | `fn(target)` | (1.4) The user picks one of the app's commands. See [Contributions](contributions.md). |
-| `requests.get(path)` and the other routes, `panels.on_open`, `panels.on_close` | | The app's panel asks something, or opens and closes. See [Inside Galaxia: the panel](inside-the-panel.md#the-programs-side). |
-| `native.on_link` | `fn(link)` | The desktop app's link to the native pages a panel keeps. See [Native views](inside-the-panel.md#native-views). |
+| `requests.get(path)` and the other routes, `panels.on_open`, `panels.on_close` | | The app's panel asks something, or opens and closes. See [Inside Galaxia: the panel](inside-galaxia.md#the-programs-side). |
+| `native.on_link` | `fn(link)` | The desktop app's link to the native pages a panel keeps. See [Native views](inside-galaxia.md#native-views). |
 
 A handler that raises a `GalaxiaError` answers with its kind, and a tool's error reaches its agent as an error result.
 Any other error answers too, with kind `"error"`, and its traceback goes to the app's log.
