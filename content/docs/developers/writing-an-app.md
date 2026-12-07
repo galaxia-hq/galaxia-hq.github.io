@@ -8,8 +8,8 @@ yourself, such as a script, a desktop app or a program on another machine, which
 any program you build can use Galaxia's agents, with the context of everything else the user does in Galaxia, without
 running agents or managing their context itself.
 
-This page covers writing such an app, and everything an app specifies. Two more pages cover what an app gains inside
-Galaxia, and only that:
+This page covers writing such an app: setting it up, how it works with agents, and then everything an app specifies.
+Two more pages cover what an app gains inside Galaxia, and only that:
 
 - [Inside Galaxia: the backend](inside-the-backend.md): installed in Galaxia, the same program is started and kept
   running by Galaxia.
@@ -41,8 +41,8 @@ vectors for them. [The app protocol](app-protocol.md) is its specification. The 
 - **The panel:** the panel kit, which Galaxia serves to every panel. See
   [The panel library](inside-the-panel.md#the-panel-library).
 
-Features marked (1.3), (1.4) and so on came in that version of the protocol. See [Versions](#versions) for how to use a
-feature newer than the version your app asks for.
+Features marked (1.3), (1.4) and so on came in that version of the protocol. See [Protocol versions](#protocol-versions) for how
+to use a feature newer than the version your app asks for.
 
 ### Python and TypeScript
 
@@ -65,7 +65,12 @@ Galaxia's repository: a messaging app with a window of its own, about 400 lines 
 own page and keeps its own messages. Connected to Galaxia, it lists the agents of its group, sends an agent what the
 user writes to it, and gives agents tools to read and post in it. Its README says how to run it.
 
-## The manifest
+## Setup
+
+An app has two parts to set up: a manifest, which says what the app is, and a program, which connects to Galaxia and
+registers what it answers.
+
+### The manifest
 
 The manifest says what the app is, what it gives agents and what it may do. Messenger's:
 
@@ -90,108 +95,11 @@ description = "A message posted in Messenger, as you: in a channel, or with no c
 input_schema = { type = "object", properties = { text = { type = "string" }, channel = { type = "string" } }, required = ["text"] }
 ```
 
-An app installed in Galaxia adds a `[backend]` (see [Inside Galaxia: the backend](inside-the-backend.md)), and one with
-a panel adds a `[panel]` (see [Inside Galaxia: the panel](inside-the-panel.md)).
+Only `name` is required. [The manifest in full](#the-manifest-in-full) lists every key. An app installed in Galaxia
+adds a `[backend]` (see [Inside Galaxia: the backend](inside-the-backend.md)), and one with a panel adds a `[panel]`
+(see [Inside Galaxia: the panel](inside-the-panel.md)).
 
-The tables below list every key, by what it specifies. Only `name` is required. A key that the manifest's format
-doesn't have is refused, not skipped.
-
-### Who the app is
-
-| Key | Meaning |
-|---|---|
-| `name` | The app's name, in lower case letters, digits and `_`. Its tools are named `<name>_<tool>`, and its events `<name>.<what>`. Required. It can't be the name of an app installed in Galaxia. |
-| `label` | The name the user sees. By default, its `name`. |
-| `version` | The app's own version. |
-| `description` | What the app is, in a few words. |
-| `mark` | An SVG file in the app's folder: the app's mark on its menu entry, on the bar of its minimized panel, and on the avatar of an agent it starts. |
-| `galaxia` | The protocol version the app needs, such as `"1.7"`. A Galaxia of another major version, or of an older minor one, refuses it, and says why. See [Versions](#versions). |
-
-### Where it opens
-
-| Key | Meaning |
-|---|---|
-| `instances` | How many instances the app has: `one` (one for each group), `per-folder`, `per-checkout` (one for each git checkout), `per-repository` (one for each git repository, which its worktrees share) or `many`. |
-| `access` | Who may use an instance: `"task"` for the agents in its task, or `"group"` for every agent in the group. A coordinator agent may use every instance of the groups it is over, either way. |
-| `on_task` | What adding the app to an actor or a task does: `"join"` puts it in the task with its agents attached, `"folder"` opens it at the actor's folder, beside the task, and `"no"` doesn't add it. By default, `"join"` for `access = "task"` and `"no"` for `"group"`. |
-| `[agent]` | `offered = true` lets the user open the app with an agent of its own. The menu lists it as "Messenger…", and `galaxia actors new --messenger` starts one. `name` is that agent's name, by default `"{app} · {folder}"`: the app's label, and the name of the instance's folder. |
-| `replaces` | Apps this one takes the place of. Their instances are taken over by this app, as its `takes_over` handler says (see [Handlers](#handlers)). |
-| `folded` | One sentence the user reads when two groups are merged, saying what the app does with the merged group's instance. `{from}` and `{to}` are the two groups. |
-
-### What agents are told and given
-
-| Key | Meaning |
-|---|---|
-| `instructions` | What the app's agents are told about it. |
-| `instructions_file` | The instructions in a file of the app's folder, in place of `instructions`. |
-| `[[tools]]` | A tool that agents call, named `<app>_<name>`: Messenger's `send` is `messenger_send`. `description` is what agents read about it, and `input_schema` is the JSON Schema of its arguments. `handled_by` says what answers it: `"backend"`, the default, meaning the program, or `"panel"`. See [Tools](#tools). |
-| `tools_file` | More tools, written by a build: a JSON list of `[[tools]]` tables, in a file of the app's folder. They come after the tools listed. |
-| `[[links]]` | A form of `ag://<app>/<path>` link that an agent can write in a reply, such as `ag://notepad/note/3`. A click on one opens the app there. `form` is its path: words, `<name>` for one segment, and a last `<name...>` for the rest of the path. `about` tells agents what the link means. `paths = true`, on the form `file/<path...>` alone, makes the app open a file's path that an agent writes with no app named. See [A window of its own](#a-window-of-its-own), and for a panel, [Intents, links and notices](inside-the-panel.md#intents-links-and-notices). |
-| `[[messages]]` | (1.10) The app's own messages to its agents, and how Chat draws them. See [Messages](#messages). |
-| `asked` | How the list shows what an agent was asked, when the app writes the agent's messages. In a message that holds `when`, it is the first group of `pattern`, a regular expression; in any other, it is `otherwise`. |
-
-### What it records
-
-| Key | Meaning |
-|---|---|
-| `[[events]]` | An event type of the app's own, in the group's log. `name` is `<app>.<what>`, `properties` are the properties it is looked up by, and `description` says what it holds. See [Events](#events). |
-
-### What runs on its own
-
-| Key | Meaning |
-|---|---|
-| `[[schedules]]` | Work the program does on its own, at set times. See [Schedules](#schedules). |
-
-### What the user sets
-
-| Key | Meaning |
-|---|---|
-| `[[settings]]` | Something the user sets for the app on the Apps page: its `name`; its `label` (by default, its name); its `type`, which is `string`, `path`, `boolean`, or `choice` with `choices`; its `default` (by default `""`, false, or a choice's first); and its `description`. `from_config = "<section>.<key>"` is a key of the home's `config.toml` whose value the setting takes the first time, when the user has never set it, so an app that moves a setting out of `config.toml` keeps the user's value. See [Settings](#settings). |
-
-### What it may do
-
-| Key | Meaning |
-|---|---|
-| `[capabilities]` | What the app may do beyond its own events and tools. See [Capabilities](#capabilities). |
-
-### Keys described on other pages
-
-| Keys | Described in |
-|---|---|
-| `[backend]` | [Inside Galaxia: the backend](inside-the-backend.md) |
-| `[panel]`, `[[handles]]` | [Inside Galaxia: the panel](inside-the-panel.md) |
-| `[[commands]]`, `[[menus]]`, `[[badges]]`, `[[status]]` | [Contributions](contributions.md) |
-| `[context_source]` | [Context sources](context-sources.md) |
-| `[executor]` | [Executors](executors.md) |
-| `[panel] slot` other than `"panel"`, and the system tier's capabilities | [Galaxia's own apps](galaxias-own-apps.md) |
-
-### Older keys
-
-Galaxia still reads these, so that an older manifest stays valid:
-
-- `offer`, the older name of `access`: `"always"` is `"group"`, and `"attached"` is `"task"`.
-- `[agent] start`, the older name of `[agent] offered`.
-- `[[pollers]]`, from protocol 1.0 to 1.4. Nothing runs them now; [context sources](context-sources.md) took their
-  place.
-- `[backend] python`, a `"module:Class"` that ran in the platform's own process. The platform no longer runs these, so
-  give the backend a `command`.
-
-### How a manifest is checked
-
-Galaxia checks a manifest each time it reads it. It refuses one that is wrong, saying where, as in
-`app.toml: tools[0].name: ...`. Besides each key's type, it checks that:
-
-- the protocol that `galaxia` asks for is one this Galaxia can run. This is checked before anything else, so an app
-  that needs a newer Galaxia is refused for that reason, and not for a key only the newer protocol knows;
-- no name is given twice: tools, event types, an event's properties, link forms, schedules and settings;
-- a tool's name, as agents see it (`<app>_<tool>`), is 64 characters at most;
-- a tool that the backend answers has a `[backend]`, and one that the panel answers has a `[panel]`, for an app
-  installed in Galaxia;
-- the files it names (`[panel] entry`, `mark`, `instructions_file`, `tools_file`) are in the app's folder, and exist;
-- `asked.pattern` is a regular expression, a schedule's `every` is one minute at least and its `timezone` a time zone,
-  `replaces` doesn't name the app itself, and a setting's `default` is a value of its type.
-
-## The program
+### The program
 
 The program connects, registers what it answers on the `galaxia` object, and runs. Messenger's connection, cut down:
 
@@ -305,6 +213,314 @@ galaxia.instances.onShow((here, link) => {
 With `launch`, Galaxia can start the program again, the way it was started, when the user asks to see it while it isn't
 running. `launch` can also be `{command, cwd, env}`.
 
+## Interacting with agents
+
+An app and its agents work in both directions. Agents use what the app gives them: its instructions, its tools and its
+links. The app messages agents, puts what it knows in their context, answers what they ask, and follows what they do.
+
+An app's own agents are the ones attached to its instance: the agents in its task, and any it attaches with
+`agents.attach`. With the capabilities that [Access control](#access-control) describes, it can also see and message
+any other actor of its group, as Messenger does.
+
+### What agents get from the app
+
+- **Instructions.** The manifest's `instructions` are what its agents are told about the app: what it is, what its
+  tools are for, and how to answer it.
+- **Tools.** Each of the manifest's `[[tools]]` is a tool that agents call as they call their own, named
+  `<app>_<tool>`. The program answers it: see [Tools](#tools).
+- **Links.** The manifest's `[[links]]` are forms of `ag://<app>/<path>` link that agents can write in a reply, to
+  point the user at a place in the app. A click on one shows the app there; an app with a window of its own is asked to
+  bring it forward (see [A window of its own](#a-window-of-its-own)).
+- **Word when it is attached.** The `agents.on_attached` handler is called with an agent's channel when the agent is
+  attached to the instance, so the app can tell it what it needs to know, with `agents.tell`.
+
+### Tools
+
+`tools.handle(name)` answers one of the manifest's `[[tools]]`:
+
+- **Its answer** is text, JSON, or a `ToolResult`. `ToolResult.error(text)` is an error that the agent reads as one. In
+  TypeScript, returning nothing answers "done".
+- **`caller`** says who called: `caller.channel` is the calling agent's channel, or `None` for the user; `gatherer`,
+  `harness` and `folder` are its group, its harness and its folder. (1.2) A call from the panel carries the panel's id
+  in `caller.panel`.
+- **The argument `instance`** is Galaxia's own. For an agent attached to more than one instance of the app, it says
+  which one, and `here` is bound to that instance. Don't give an argument of your own that name.
+
+A tool with `handled_by = "panel"` is answered by the panel, from what it shows: see
+[Tools the panel answers](inside-the-panel.md#tools-the-panel-answers).
+
+### What an app can do with agents
+
+These calls are made on the instance's object, `here` (see [Calls](#calls)). Each needs the capability that its last
+column names.
+
+| Call | What it does | Its answer | Needs |
+|---|---|---|---|
+| `agents.tell(text, channel=None)` | Puts `text` in the context of the attached agents, or of one. It starts no turn: the agent reads it with its next model call. See [Telling agents](#telling-agents). | none | `context` |
+| `agents.send(channel, text)` | Sends the agent a message, as the user does from Chat. The message starts the agent's turn, or waits for the end of the turn under way. | `{channel}`, as soon as Galaxia has the message: not the agent's reply | `message_agents`, or for an actor not attached, `message_actors` |
+| `agents.start(text, name=, harness=, model=, folder=, attach=True)` | Starts a new agent of the group, with `text` as its first message. `harness` is one that `agents.harnesses()` names. | its channel | `message_agents`, or with `attach=False`, `message_actors` |
+| `agents.answer(channel, call, choice)` | Answers what the agent asks, as the user would. See [Answering what an agent asks](#answering-what-an-agent-asks). | none | as `send` |
+| `agents.interrupt(channel)` | Stops the agent's turn, as Esc does. | none | as `send` |
+| `agents.attach(channel)`, `agents.detach(channel)` | Attaches an agent of the group to the instance, or detaches it. | none | none |
+| `agents.attached()` | The attached agents. | their channels | none |
+| `agents.list(all=False)` | The attached agents, as Galaxia's list shows them: `channel`, `name`, `avatar`, `folder`, `status`, `hue`, `said` (the first line of the user's latest message to it), `last` (when it last did something), `harness` and `role`. With `all=True`, every actor of the group. | a list | with `all`, `actors` |
+| `agents.state(channel)` | What the agent is doing now (below). | its state | for an agent not attached, `actors` |
+| `agents.states(all=False)` | Each attached agent's state as it changes; with `all=True`, every actor's. | a stream of `{channel, state}` | with `all`, `actors` |
+| `agents.transcript(channel, after=0)` | What an attached agent said and did after a row of the group's log. | `{items: [{row_id, type, parts}]}` | `transcript` |
+| `agents.harnesses()` | The harnesses an agent can be started on here, the default first. | `[{name, label}]` | none |
+
+An agent's state is `{status, turn_over, asking, failing, stopped, name}`:
+
+- `status` is the word Galaxia's list shows: `starting`, `running`, `asking`, `idle`, `background`, `building`,
+  `finished`, `error` or `closed`.
+- `turn_over` is true once its turn has ended.
+- `asking` is what it is asking the user, or nothing. See [Answering what an agent asks](#answering-what-an-agent-asks).
+- `failing` says what is failing, if anything, and `stopped` how its last turn was cut off, such as `"esc"`.
+
+### How agents respond
+
+`agents.send` and `agents.start` answer as soon as Galaxia has the message. The agent answers later, in a turn of its
+own, and the app gets that answer in one of three ways:
+
+1. **Through one of the app's tools.** The app's instructions tell agents to answer with one of its tools, so the answer
+   arrives as a call of that tool, with the agent's channel in `caller.channel`. This is the surest way: the agent
+   decides what to send back, and the app gets just that, in the form the tool's `input_schema` asks for. Messenger
+   works this way. Each message it sends an agent starts with `(Messenger · direct)` or `(Messenger · #<channel>)`, and
+   its instructions tell agents to answer such a message with `messenger_send`, in the same channel.
+2. **Through the agent's events.** An app whose capability `reads` names `agent_message` can follow what the agent
+   writes, as it is stored, with `events.on` (below).
+3. **Through its transcript.** `agents.transcript(channel, after=row)` reads what an attached agent said and did after a
+   row, with capability `transcript`.
+
+To know when the agent is done, follow `agents.states()`: the agent's `turn_over` becomes true when its turn ends, and
+its `status` is `"asking"` while it waits for an answer.
+
+<div class="langs" markdown>
+
+```python
+here.agents.send(channel, text)
+
+@here.events.on(["agent_message"], channel=channel, after=row)   # needs reads = ["agent_message"]
+def said(here, event):                        # each message it writes after row `row`, as it is stored
+    show(event["text"])
+
+for change in here.agents.states():           # each attached agent's state, as it changes
+    if change["channel"] == channel and change["state"]["turn_over"]:
+        break                                 # its turn is over
+```
+
+```ts
+await here.agents.send(channel, text);
+
+here.events.on(["agent_message"], (here, event) => show(event.text), { channel, after: row }); // reads
+
+for await (const change of here.agents.states()) {
+  // each attached agent's state, as it changes
+  if (change.channel === channel && change.state.turn_over) break; // its turn is over
+}
+```
+
+</div>
+
+### Answering what an agent asks
+
+While an agent waits for the user, for a permission or an answer to its question, its state's `asking` says what it
+asks: `{id, kind, text, options}`, with `options` as `[{id, label}]`. `agents.answer(channel, asking["id"], choice)`
+answers it as the user would, with a `choice` that fits its `kind`:
+
+| `kind` | What it asks | `choice` |
+|---|---|---|
+| `permission` | Leave to use a tool, or to go ahead | `{"allow": true}`, or `{"allow": false, "text": "why not"}` |
+| `plan` | Approval of its plan | `{"plan": "auto"}` approves it, its edits then made without asking; `{"plan": "manual"}` approves it, each edit asked; `{"plan": "change", "text": "what to change"}` sends it back |
+| `question` | Answers to one or more questions, each with options | `{"answers": [{"options": [0], "text": None}]}`: for each question, the places of the options picked, from 0, or an answer in its own words, in `text` |
+| `menu` | A pick in a menu that its terminal shows | `{"pick": 0}`: the place of the option picked, from 0 |
+
+A choice that doesn't fit what the agent asks is refused.
+
+<div class="langs" markdown>
+
+```python
+for change in here.agents.states():
+    asking = change["state"]["asking"]
+    if asking and asking["kind"] == "permission":
+        here.agents.answer(change["channel"], asking["id"], {"allow": True})
+```
+
+```ts
+for await (const { channel, state } of here.agents.states()) {
+  if (state.asking?.kind === "permission") await here.agents.answer(channel, state.asking.id, { allow: true });
+}
+```
+
+</div>
+
+### Telling agents
+
+`agents.tell` and `agents.send` both reach an agent, for different ends:
+
+- **`here.agents.tell(text)`** adds to what the agent knows, and asks nothing of it. `text` arrives as a
+  `context_stream` message in the conversation of every agent attached to the instance, or of one with `channel=`, and
+  the agent reads it with its next model call; no turn starts. Its other parameters are optional: `source`, the stream
+  it comes from (by default, the app's label); `author`; `timestamp` (by default, now; giving a message its own time
+  puts it in its place); and `id`, so that a message told again (one fetched twice, for example) is stored only once.
+- **`here.agents.send(channel, text)`** asks the agent to do something. The message comes as the user's, as from Chat,
+  or as the app's own (see [Messages](#messages)), and the agent answers it in a turn. The channel `"gatherer"` reaches
+  the group's coordinator agent, started if it has none. Messenger sends what the user writes to an agent this way.
+
+Anything an app puts in agents' context needs capability `context`. That covers `tell`, and `events.insert` of a
+`context_stream` or an `environment_update` event.
+
+### Messages
+
+(1.10) A message that the app sends its agents can say what it is, so that Chat draws it as the app's own message
+rather than as the user's. Declare each kind in the manifest:
+
+```toml
+[[messages]]
+kind = "reminder"                 # named in what the app sends
+shape = "notice"                  # notice | yours | inline
+line = "Reminder: {note}"         # each {field} filled from the message's fields, as plain text
+open = "ag://notepad/note/{n}"    # where a click on it goes
+```
+
+| Key | Meaning |
+|---|---|
+| `kind` | The message's kind, which the app names when it sends one. |
+| `shape` | How Chat draws it. `"notice"` is one quiet line with the app's mark; opened, it shows the words the agent was given. (1.11) `"yours"` is the user's own words, which the app carries, drawn as the user's message, with `line` as its source above them. (1.11) `"inline"` is never drawn in the conversation: the app draws it where it belongs. |
+| `line` | The notice's line, or a `yours` message's source. Each `{field}` is filled from the message's fields, as plain text, never as Markdown. Empty: the words' first line, or for `yours`, the app's label. |
+| `open` | Where a click on it goes: an `ag://` link, with its `{field}`s filled. Empty: nowhere. |
+| `by_user` | (1.11) The words are the user's own, carried by the app, so the message counts as the user's: a turn the user started. A `yours` message's must be true. By default, false. |
+
+(1.11) Send one with `agents.send`'s `kind` and `fields`:
+
+<div class="langs" markdown>
+
+```python
+here.agents.send(channel, "The note 'milk' is due.", kind="reminder", fields={"note": "milk", "n": "3"})
+```
+
+```ts
+await here.agents.send(channel, "The note 'milk' is due.", { kind: "reminder", fields: { note: "milk", n: "3" } });
+```
+
+</div>
+
+The message is kept as the app's, whichever way it reaches the agent: typed into its terminal, or held until its turn
+ends. A kind that the manifest doesn't declare is refused. A `context_stream` note says the same with `said` in its
+payload, `{kind, fields}`.
+
+### Agents' edits
+
+An app that keeps files open, such as an editor, can keep agents from changing them under the user:
+
+- The `edits.guard` handler is asked before an agent edits a file with its own tools. It returns why the agent must not
+  edit the file now, or nothing. It needs capability `edit_guard`.
+- (1.6) `here.edits.check(path, caller)` asks whether an agent may change a file now, by the same guard that its own
+  edit tools are held to. Ask it before changing a file for an agent, as from one of the app's tools, with the tool
+  call's `caller`.
+
+## The manifest in full
+
+These tables list every key of `app.toml`, by what it specifies. Only `name` is required. A key that the manifest's format
+doesn't have is refused, not skipped.
+
+### Who the app is
+
+| Key | Meaning |
+|---|---|
+| `name` | The app's name, in lower case letters, digits and `_`. Its tools are named `<name>_<tool>`, and its events `<name>.<what>`. Required. It can't be the name of an app installed in Galaxia. |
+| `label` | The name the user sees. By default, its `name`. |
+| `version` | The app's own version. |
+| `description` | What the app is, in a few words. |
+| `mark` | An SVG file in the app's folder: the app's mark on its menu entry, on the bar of its minimized panel, and on the avatar of an agent it starts. |
+| `galaxia` | The protocol version the app needs, such as `"1.7"`. A Galaxia of another major version, or of an older minor one, refuses it, and says why. See [Protocol versions](#protocol-versions). |
+
+### Where it opens
+
+| Key | Meaning |
+|---|---|
+| `instances` | How many instances the app has: `one` (one for each group), `per-folder`, `per-checkout` (one for each git checkout), `per-repository` (one for each git repository, which its worktrees share) or `many`. |
+| `access` | Who may use an instance: `"task"` for the agents in its task, or `"group"` for every agent in the group. A coordinator agent may use every instance of the groups it is over, either way. |
+| `on_task` | What adding the app to an actor or a task does: `"join"` puts it in the task with its agents attached, `"folder"` opens it at the actor's folder, beside the task, and `"no"` doesn't add it. By default, `"join"` for `access = "task"` and `"no"` for `"group"`. |
+| `[agent]` | `offered = true` lets the user open the app with an agent of its own. The menu lists it as "Messenger…", and `galaxia actors new --messenger` starts one. `name` is that agent's name, by default `"{app} · {folder}"`: the app's label, and the name of the instance's folder. |
+| `replaces` | Apps this one takes the place of. Their instances are taken over by this app, as its `takes_over` handler says (see [Handlers](#handlers)). |
+| `folded` | One sentence the user reads when two groups are merged, saying what the app does with the merged group's instance. `{from}` and `{to}` are the two groups. |
+
+### What agents are told and given
+
+| Key | Meaning |
+|---|---|
+| `instructions` | What the app's agents are told about it. |
+| `instructions_file` | The instructions in a file of the app's folder, in place of `instructions`. |
+| `[[tools]]` | A tool that agents call, named `<app>_<name>`: Messenger's `send` is `messenger_send`. `description` is what agents read about it, and `input_schema` is the JSON Schema of its arguments. `handled_by` says what answers it: `"backend"`, the default, meaning the program, or `"panel"`. See [Tools](#tools). |
+| `tools_file` | More tools, written by a build: a JSON list of `[[tools]]` tables, in a file of the app's folder. They come after the tools listed. |
+| `[[links]]` | A form of `ag://<app>/<path>` link that an agent can write in a reply, such as `ag://notepad/note/3`. A click on one opens the app there. `form` is its path: words, `<name>` for one segment, and a last `<name...>` for the rest of the path. `about` tells agents what the link means. `paths = true`, on the form `file/<path...>` alone, makes the app open a file's path that an agent writes with no app named. See [A window of its own](#a-window-of-its-own), and for a panel, [Intents, links and notices](inside-the-panel.md#intents-links-and-notices). |
+| `[[messages]]` | (1.10) The app's own messages to its agents, and how Chat draws them. See [Messages](#messages). |
+| `asked` | How the list shows what an agent was asked, when the app writes the agent's messages. In a message that holds `when`, it is the first group of `pattern`, a regular expression; in any other, it is `otherwise`. |
+
+### What it records
+
+| Key | Meaning |
+|---|---|
+| `[[events]]` | An event type of the app's own, in the group's log. `name` is `<app>.<what>`, `properties` are the properties it is looked up by, and `description` says what it holds. See [Events](#events). |
+
+### What runs on its own
+
+| Key | Meaning |
+|---|---|
+| `[[schedules]]` | Work the program does on its own, at set times. See [Schedules](#schedules). |
+
+### What the user sets
+
+| Key | Meaning |
+|---|---|
+| `[[settings]]` | Something the user sets for the app on the Apps page: its `name`; its `label` (by default, its name); its `type`, which is `string`, `path`, `boolean`, or `choice` with `choices`; its `default` (by default `""`, false, or a choice's first); and its `description`. `from_config = "<section>.<key>"` is a key of the home's `config.toml` whose value the setting takes the first time, when the user has never set it, so an app that moves a setting out of `config.toml` keeps the user's value. See [Settings](#settings). |
+
+### What it may do
+
+| Key | Meaning |
+|---|---|
+| `[capabilities]` | What the app may do beyond its own events and tools. See [Access control](#access-control). |
+
+### Keys described on other pages
+
+| Keys | Described in |
+|---|---|
+| `[backend]` | [Inside Galaxia: the backend](inside-the-backend.md) |
+| `[panel]`, `[[handles]]` | [Inside Galaxia: the panel](inside-the-panel.md) |
+| `[[commands]]`, `[[menus]]`, `[[badges]]`, `[[status]]` | [Contributions](contributions.md) |
+| `[context_source]` | [Context sources](context-sources.md) |
+| `[executor]` | [Executors](executors.md) |
+| `[panel] slot` other than `"panel"`, and the system tier's capabilities | [Galaxia's own apps](galaxias-own-apps.md) |
+
+### Older keys
+
+Galaxia still reads these, so that an older manifest stays valid:
+
+- `offer`, the older name of `access`: `"always"` is `"group"`, and `"attached"` is `"task"`.
+- `[agent] start`, the older name of `[agent] offered`.
+- `[[pollers]]`, from protocol 1.0 to 1.4. Nothing runs them now; [context sources](context-sources.md) took their
+  place.
+- `[backend] python`, a `"module:Class"` that ran in the platform's own process. The platform no longer runs these, so
+  give the backend a `command`.
+
+### How a manifest is checked
+
+Galaxia checks a manifest each time it reads it. It refuses one that is wrong, saying where, as in
+`app.toml: tools[0].name: ...`. Besides each key's type, it checks that:
+
+- the protocol that `galaxia` asks for is one this Galaxia can run. This is checked before anything else, so an app
+  that needs a newer Galaxia is refused for that reason, and not for a key only the newer protocol knows;
+- no name is given twice: tools, event types, an event's properties, link forms, schedules and settings;
+- a tool's name, as agents see it (`<app>_<tool>`), is 64 characters at most;
+- a tool that the backend answers has a `[backend]`, and one that the panel answers has a `[panel]`, for an app
+  installed in Galaxia;
+- the files it names (`[panel] entry`, `mark`, `instructions_file`, `tools_file`) are in the app's folder, and exist;
+- `asked.pattern` is a regular expression, a schedule's `every` is one minute at least and its `timezone` a time zone,
+  `replaces` doesn't name the app itself, and a setting's `default` is a value of its type.
+
+## Calls and handlers
+
 ### Calls
 
 `galaxia.at(instance)`, called `here` in the examples, has every call of the definition for that instance. Each call is
@@ -313,7 +529,7 @@ as `@galaxia/app`'s types), so your editor shows each call's parameters, types a
 
 | Part | Calls |
 |---|---|
-| `agents` | `attached`, `list`, `attach`, `detach`, `state`, `states` (a stream), `send`, `answer`, `interrupt`, `transcript`, `start` and `harnesses`; and `tell` (see [Telling agents](#telling-agents)) |
+| `agents` | `attached`, `list`, `attach`, `detach`, `state`, `states` (a stream), `send`, `answer`, `interrupt`, `transcript`, `start` and `harnesses`; and `tell`. See [What an app can do with agents](#what-an-app-can-do-with-agents). |
 | `events` | `read`, `subscribe` (a stream; `channel=` for one agent's events) and `insert`; and `on` (see [Events](#events)) |
 | `tools` | `call` |
 | `notices` | `send` and `clear`: notifications to the user. Needs capability `notify`. |
@@ -395,78 +611,7 @@ These are all the handlers a program can register. Each is given `here`, the ins
 A handler that raises a `GalaxiaError` answers with its kind, and a tool's error reaches its agent as an error result.
 Any other error answers too, with kind `"error"`, and its traceback goes to the app's log.
 
-### Tools
-
-`tools.handle(name)` answers one of the manifest's `[[tools]]`:
-
-- **Its answer** is text, JSON, or a `ToolResult`. `ToolResult.error(text)` is an error that the agent reads as one. In
-  TypeScript, returning nothing answers "done".
-- **`caller`** says who called: `caller.channel` is the calling agent's channel, or `None` for the user; `gatherer`,
-  `harness` and `folder` are its group, its harness and its folder. (1.2) A call from the panel carries the panel's id
-  in `caller.panel`.
-- **The argument `instance`** is Galaxia's own. For an agent attached to more than one instance of the app, it says
-  which one, and `here` is bound to that instance. Don't give an argument of your own that name.
-
-A tool with `handled_by = "panel"` is answered by the panel, from what it shows: see
-[Tools the panel answers](inside-the-panel.md#tools-the-panel-answers).
-
-### Telling agents
-
-An app gives its agents information in two ways:
-
-- **`here.agents.tell(text)`** puts `text` in the context of every agent attached to the instance, or of one with
-  `channel=`. It arrives as a `context_stream` message in the agent's conversation. Its other parameters are optional:
-  `source`, the stream it comes from (by default, the app's label); `author`; `timestamp` (by default, now; giving a
-  message its own time puts it in its place); and `id`, so that a message told again (one fetched twice, for example)
-  is stored only once.
-- **`here.agents.send(channel, text)`** sends a message as the user does from Chat, and the agent answers it. It needs
-  capability `message_agents` for an agent attached to the instance, and `message_actors` for any other actor of the
-  group (`"gatherer"` reaches the group's coordinator agent, started if it has none). Messenger sends what the user
-  writes to an agent this way.
-
-Anything an app puts in agents' context needs capability `context`. That covers `tell`, and `events.insert` of a
-`context_stream` or an `environment_update` event.
-
-### Messages
-
-(1.10) A message that the app sends its agents can say what it is, so that Chat draws it as the app's own message
-rather than as the user's. Declare each kind in the manifest:
-
-```toml
-[[messages]]
-kind = "reminder"                 # named in what the app sends
-shape = "notice"                  # notice | yours | inline
-line = "Reminder: {note}"         # each {field} filled from the message's fields, as plain text
-open = "ag://notepad/note/{n}"    # where a click on it goes
-```
-
-| Key | Meaning |
-|---|---|
-| `kind` | The message's kind, which the app names when it sends one. |
-| `shape` | How Chat draws it. `"notice"` is one quiet line with the app's mark; opened, it shows the words the agent was given. (1.11) `"yours"` is the user's own words, which the app carries, drawn as the user's message, with `line` as its source above them. (1.11) `"inline"` is never drawn in the conversation: the app draws it where it belongs. |
-| `line` | The notice's line, or a `yours` message's source. Each `{field}` is filled from the message's fields, as plain text, never as Markdown. Empty: the words' first line, or for `yours`, the app's label. |
-| `open` | Where a click on it goes: an `ag://` link, with its `{field}`s filled. Empty: nowhere. |
-| `by_user` | (1.11) The words are the user's own, carried by the app, so the message counts as the user's: a turn the user started. A `yours` message's must be true. By default, false. |
-
-(1.11) Send one with `agents.send`'s `kind` and `fields`:
-
-<div class="langs" markdown>
-
-```python
-here.agents.send(channel, "The note 'milk' is due.", kind="reminder", fields={"note": "milk", "n": "3"})
-```
-
-```ts
-await here.agents.send(channel, "The note 'milk' is due.", { kind: "reminder", fields: { note: "milk", n: "3" } });
-```
-
-</div>
-
-The message is kept as the app's, whichever way it reaches the agent: typed into its terminal, or held until its turn
-ends. A kind that the manifest doesn't declare is refused. A `context_stream` note says the same with `said` in its
-payload, `{kind, fields}`.
-
-### Events
+## Events
 
 An app keeps what it does as events in the group's log, of the types its `[[events]]` declare. `here.events.insert`
 stores them, and `here.events.read` reads them back. An app may read its own types, the context types, and the types
@@ -499,14 +644,14 @@ follower.close();
 Each follower keeps its own place (the last row it gave), and subscribes again from there when its stream ends, as when
 the program reconnects. It stops when its instance closes.
 
-### Settings
+## Settings
 
 `galaxia.settings.get()` gives `{name: value}` for each of the manifest's `[[settings]]`: the user's value, or else its
 default (or, the first time, its `from_config` value). The Apps page shows the settings in the app's details, and checks
 each value against its type. When the user changes a setting, the `settings.on_change` handler is called with all of
 them.
 
-### Schedules
+## Schedules
 
 A schedule is work the program does on its own, at set times:
 
@@ -551,11 +696,17 @@ galaxia.schedules.on("digest", async (due) => {
 A program outside Galaxia runs its schedules on its own clock, connected or not, and keeps their state in its data
 folder. Inside Galaxia, Galaxia runs them (see [Inside Galaxia: the backend](inside-the-backend.md)).
 
-## Capabilities
+## Access control
 
-An app's `[capabilities]` say what it may do beyond its own events and tools. Galaxia checks every call against them,
-from the program and the panel alike. [The capability check](app-protocol.md#the-capability-check) in the app protocol
-gives its exact rules.
+Galaxia controls two things: which agents may use an app, and what the app may do.
+
+**Which agents may use it.** The manifest's `access` says who may use an instance: `"task"`, the agents in its task, or
+`"group"`, every agent of its group. A coordinator agent may use every instance of the groups it is over, either way.
+
+**What it may do.** An app may always read and insert its own events, and answer its own tools. Anything more needs a
+capability, asked for in its manifest's `[capabilities]`. Galaxia checks every call against them, from the program and
+the panel alike, and refuses a call the app may not make. [The capability check](app-protocol.md#the-capability-check)
+in the app protocol gives the exact rules.
 
 | Capability | What it lets the app do |
 |---|---|
@@ -574,6 +725,14 @@ gives its exact rules.
 | `processes` | (1.6) Run processes of its own under its machine's supervisor, which keep running while the app restarts. |
 | `machines` | (1.6) Add and remove the machines Galaxia reaches, and reach their ports from here (`machines.*`). |
 | `agent_files` | (1.6) Read and change its agents' files, wherever each agent's executor runs. |
+
+Where an agent is concerned, the capability needed depends on whether the agent is attached to the app's instance:
+
+- Messaging an agent (`agents.send`, `answer` and `interrupt`) needs `message_agents` for an attached agent, and
+  `message_actors` for any other actor of the group.
+- Seeing the actors of the group (`agents.list` and `agents.states` with `all`, and `agents.state` of an agent not
+  attached) needs `actors`.
+- `agents.transcript` reads only an attached agent's, with `transcript`.
 
 An app installed in Galaxia shows its capabilities to the user, who approves them before it is installed. The system
 tier's capabilities (`chat`, `home`, `organize`, `layout`, `config`, `manage_apps`, `notifications` and
@@ -636,9 +795,9 @@ await fake.close();
 [Testing an app](testing-an-app.md) covers the rest: an app's tests against a real Galaxia, a panel's unit tests, and
 browser tests.
 
-## Versions
+## Protocol versions
 
-The protocol's version is `<major>.<minor>`, currently 1.11. Within a major version, new versions only add: a call, an
+The app protocol's version is `<major>.<minor>`, currently 1.11. Within a major version, new versions only add: a call, an
 optional parameter, a handler, a manifest key, or a key of an answer. The protocol's definition records the version
 each call came in (`since`) and what each minor version added (`added`); see [Versions](app-protocol.md#versions) in
 the app protocol.

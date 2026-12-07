@@ -50,8 +50,8 @@ Galaxia is extensible: you can write apps, add harnesses and write your own cont
 ## For developers
 
 - **Writing an app:**
-    - [Outside Galaxia](developers/writing-an-app.md): an app as a program you run, which connects to Galaxia and
-      uses its agents, and everything an app specifies.
+    - [Outside Galaxia](developers/writing-an-app.md): an app as a program you run, which connects to Galaxia: setting
+      it up, how it works with agents, and everything an app specifies.
     - [Inside Galaxia: the backend](developers/inside-the-backend.md): what changes when the app is installed in
       Galaxia, which runs its program.
     - [Inside Galaxia: the panel](developers/inside-the-panel.md): a panel in Galaxia's page, beside the agents'
