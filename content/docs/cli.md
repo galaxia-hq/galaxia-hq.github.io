@@ -2,10 +2,10 @@
 title: The galaxia command
 ---
 
-`galaxia` is Galaxia's one command. It starts and stops the platform, changes its settings, starts actors attached
-to your terminal, and lets an actor reach the others from its shell. Every command works on one **home**, the folder
-where Galaxia keeps everything: `~/.galaxia`, or the folder `GALAXIA_HOME` names, or the one `--home DIR` names,
-given first (`galaxia --home DIR start`).
+`galaxia` starts and stops Galaxia, changes its settings, starts actors in your terminal, and lets an actor reach
+the others from its shell. Every command works on one **home**, the folder where Galaxia keeps everything:
+`~/.galaxia` by default, or the folder in `GALAXIA_HOME`, or one given with `--home DIR` before the command
+(`galaxia --home DIR start`).
 
 ## Commands
 
@@ -13,52 +13,52 @@ given first (`galaxia --home DIR start`).
 
 | Command | What it does |
 |---|---|
-| `galaxia start [browser \| desktop]` | Starts the platform in the background, returning once its page answers, and opens the page, http://127.0.0.1:4200, in your browser (`browser`, the default) or in the [desktop app](quickstart.md#the-desktop-app) (`desktop`: the first time, this downloads Electron and builds the app). `--port N` serves it on another port, and `--no-open` opens it nowhere. |
+| `galaxia start [browser \| desktop]` | Starts Galaxia in the background and opens its page, http://127.0.0.1:4200, in your browser (the default) or in the [desktop app](quickstart.md#the-desktop-app). `--port N` uses another port, and `--no-open` opens nothing. |
 | `galaxia status` | Shows what is running. |
 | `galaxia stop` | Stops the page's server. Your actors keep running. |
 | `galaxia stop --all` | Stops everything, actors included. |
-| `galaxia restart` | Starts the parts named again on the code now on disk, and leaves the rest running: `--log`, `--machines`, `--agents`, `--context`, `--hooks` or `--web`. With none named, it restarts the page's server. |
-| `galaxia update` | Updates Galaxia to its repository's newer commits. It first says what will change, what restarts and what that closes, then runs the tests the change can affect, then updates. `--plan` only says what it would do. Settings' **Update** does the same. |
-| `galaxia home` | Prints the home's folder. |
+| `galaxia restart` | Restarts the parts you name (`--log`, `--machines`, `--agents`, `--context`, `--hooks` or `--web`) and leaves the rest running. With none named, it restarts the page's server. |
+| `galaxia update` | Updates Galaxia, as **Update** in Settings does. It first tells you what will change and what will restart, and runs the tests the change can affect. `--plan` only shows what it would do. |
+| `galaxia home` | Prints the home folder. |
 
 ### Actors
 
 | Command | What it does |
 |---|---|
-| `galaxia claude [what to ask]` | Starts a Claude Code actor in the current folder and attaches your terminal to it: what you type goes to the actor, and what it prints shows in your terminal. Closing the terminal detaches it, and the actor keeps working. `codex`, `antigravity`, `opencode` and `pi` start the other harnesses. |
-| `galaxia attach <actor>` | Attaches your terminal to an actor that is running. Ctrl-\ detaches. |
-| `galaxia actors ...` | From an actor's shell, or yours: the other actors of the group, a message to one, a new actor, and the coordinator agents over it. See [Actors and coordinator agents](#actors-and-coordinator-agents). |
-| `galaxia groups ...` | The home's groups, who shares context with whom, and changes to them: moving an actor or a folder, merging and renaming groups. |
-| `galaxia tasks [path]` | The platform's folders, tasks, actors and apps, walked like a directory. |
+| `galaxia claude [what to ask]` | Starts a Claude Code actor in the current folder, attached to your terminal. Closing the terminal detaches it, and the actor keeps working. `codex`, `antigravity`, `opencode` and `pi` start the other harnesses. |
+| `galaxia attach <actor>` | Attaches your terminal to a running actor. Ctrl-\ detaches. |
+| `galaxia actors ...` | Lists the other actors of the group, messages one, starts a new one, or messages the coordinator agent. Works from an actor's shell or yours. See [Actors and coordinator agents](#actors-and-coordinator-agents). |
+| `galaxia groups ...` | Lists the groups and changes them: moving an actor or a folder, merging and renaming groups. |
+| `galaxia tasks [path]` | Lists the folders, tasks, actors and apps, browsed like a directory. |
 
 ### Apps
 
 | Command | What it does |
 |---|---|
-| `galaxia apps list` | The group's apps and their tools. |
-| `galaxia apps install <source>` | Installs an app from a folder, from a git URL, or one that comes with Galaxia by its name. |
+| `galaxia apps list` | Lists the group's apps and their tools. |
+| `galaxia apps install <source>` | Installs an app from a folder or a git URL, or one that comes with Galaxia, by name. |
 | `galaxia apps update <name>` | Updates an app installed from git to its newest commit. |
 | `galaxia apps uninstall <name>` | Uninstalls an app: its windows close, and agents lose its tools. |
-| `galaxia apps help <name>` | An app's instructions and its tools. |
+| `galaxia apps help <name>` | Shows an app's instructions and tools. |
 | `galaxia apps call ...` | Calls one of an app's tools, as an actor does. |
 
 ### Settings
 
 | Command | What it does |
 |---|---|
-| `galaxia config` | Shows where the settings are, and what each harness resolves to. |
+| `galaxia config` | Shows where the settings file is, and the command each harness runs. |
 | `galaxia config model [NAME]` | Shows or sets the Gatherer's model, with `--api-base URL` and `--key-env VAR` for LiteLLM (see [`[context.model]`](#contextmodel)). |
-| `galaxia config list` | Lists every policy and context source there is, and any problem with them. |
-| `galaxia config groups` | Lists every group: its policy, context sources, events and last activity. |
+| `galaxia config list` | Lists the context policies and context sources, and any problem with them. |
+| `galaxia config groups` | Lists the groups, with each one's policy, context sources and last activity. |
 | `galaxia config show <group>` | Shows a group's settings. |
-| `galaxia config new <group>` | Creates a group ahead of use, with `--policy P`, `--poller X` (repeatable) or `--no-pollers`. |
+| `galaxia config new <group>` | Creates a group before any actor joins it, with `--policy P`, `--poller X` (a context source, repeatable) or `--no-pollers`. |
 
 ### Other machines
 
 | Command | What it does |
 |---|---|
-| `galaxia machines [list]` | The machines other than this one that the home runs commands on. |
-| `galaxia machines add NAME REACH...` | Adds one. `REACH` is the command that runs Python 3 there, such as `ssh vm python3`, and `--home DIR` names the home there. |
+| `galaxia machines [list]` | Lists the other machines this home runs commands on. |
+| `galaxia machines add NAME REACH...` | Adds one. `REACH` is the command that runs Python 3 there, such as `ssh vm python3`. `--home DIR` sets the home there. |
 | `galaxia machines remove NAME` | Removes one. |
 
 ## Options
@@ -67,18 +67,18 @@ These go before the harness's name: `galaxia --group docs claude`.
 
 | Option | What it does |
 |---|---|
-| `--group NAME` | Starts the actor in the group named, made if it doesn't exist. Without it, the actor joins the group `[start] group` names, `default` at first. |
+| `--group NAME` | Starts the actor in that group, creating it if needed. Without it, the actor joins the group set in `[start] group`, `default` at first. |
 | `--group .` | Starts the actor in a new group of its own, sharing context with no one. |
 | `--policy P` | Makes the new group with the context policy `P`. Refused if the group exists with another policy. |
 | `--poller X` | Makes the new group with the context source `X` (repeatable). |
 | `--no-pollers` | Makes the new group with no context sources. |
-| `--channel ID` | Gives the session the id `ID` from its start, for a harness that picks its session's id only at its first call (Codex, Antigravity). |
+| `--channel ID` | Uses `ID` as the session's id. Useful for Codex and Antigravity, which otherwise get an id only at their first model call. |
 | `--dry-run` | Prints the command and environment that would run, and runs nothing. |
 | `--quiet` | Starts the harness without Galaxia's notes on what it set up. Problems still print. |
 
 ## Actors and coordinator agents
 
-Every actor is told about the others in its group, and about `galaxia actors`, which it runs in its shell:
+Every actor is told about the others in its group and about `galaxia actors`, which it can run in its shell:
 
 ```sh
 galaxia actors                         # the other actors of this group
@@ -90,11 +90,10 @@ galaxia actors wait 1a2b3c4d           # until it is done; its final reply
 galaxia actors send coordinator "..."  # to the coordinator agent over it
 ```
 
-A **coordinator agent** coordinates the actors of a folder of the list, of a group, or of every group. Start one
-from a group's or a folder's **+** menu in the list, and talk to it like any actor: "after actor A is done, tell
-actor B to do X", or "when A is done, start another actor on what it left". When an actor finds another one working
-on its files or on the same task, it stops and tells the coordinator agent over them both, which decides who does
-what and tells each actor.
+A **coordinator agent** coordinates the actors in a folder of the list, in a group, or in every group. Start one
+from a group's or folder's **+** menu in the list, and talk to it like any actor: "after actor A is done, tell actor
+B to do X", or "when A is done, start another actor on what it left". When an actor finds another one working on its
+files or its task, it stops and tells the coordinator agent, which decides who does what.
 
 ## The home folder
 
@@ -115,8 +114,8 @@ what and tells each actor.
 
 ## Settings
 
-Every setting is in `config.toml`, in the home, written the first time you run `galaxia` with every default and a
-comment on each. Settings changes the same file. It has these tables:
+Every setting is in the home's `config.toml`, written the first time you run `galaxia`, with every default and a
+comment on each. The Settings page edits the same file. Its tables:
 
 ```toml
 [context]                    # the policy a new group gets
@@ -131,13 +130,13 @@ comment on each. Settings changes the same file. It has these tables:
 
 ### `[context]`
 
-`policy` names the context policy a new group gets, `proactive_context_manager` at first. A group keeps its policy
-once it has been used; to try another, start a new group with `--policy`.
+`policy` is the context policy a new group gets, `proactive_context_manager` at first. A group keeps its policy once
+used. To try another, start a new group with `--policy`.
 
 ### `[context.model]`
 
-The model the Gatherer's policies call. It has no default, and the Gatherer's calls fail until you set it, with
-`galaxia config model NAME` or in Settings under **Gatherer model**.
+The Gatherer's model. It has no default: set it with `galaxia config model NAME`, or in Settings under **Gatherer
+model**.
 
 | Key | What it is |
 |---|---|
@@ -147,7 +146,7 @@ The model the Gatherer's policies call. It has no default, and the Gatherer's ca
 
 ### `[context.policies.<name>]`
 
-A policy a group may use, besides the built-in one. It can be the built-in policy with other options:
+A policy a group can use besides the built-in one. It can be the built-in policy with other options:
 
 ```toml
 [context.policies.pcm_small]
@@ -167,8 +166,8 @@ options = {}
 
 ### `[groups]`
 
-`context_sources` lists the context sources a new group has on, `["file_activity"]` at first: the files an actor's
-commands change, as they change. To change an existing group's, edit its `groups/<group>.toml`.
+`context_sources` lists the context sources a new group starts with, `["file_activity"]` at first, which records
+the files an actor's commands change. To change an existing group's, edit its `groups/<group>.toml`.
 
 ### `[start]`
 
@@ -176,11 +175,11 @@ commands change, as they change. To change an existing group's, edit its `groups
 |---|---|
 | `group` | The group `galaxia <harness>` starts an actor in, `default` at first. `"."` gives each actor a group of its own. |
 | `detach_key` | The key that detaches your terminal from an actor: `"ctrl-\\"` (the default), or `"none"`, where every key goes to the actor and closing the terminal detaches. |
-| `harness` | The harness a new actor runs on when its start names none, as the page's **+ Agent** does. Settings changes it. |
+| `harness` | The harness a new actor runs on when none is named, as with the page's **+ Agent**. |
 
 ### `[harnesses.<name>]`
 
-Each harness's settings, over its class's defaults. Every harness has `command`, the command that runs it, and
-`env`, extra environment for that harness only. Claude Code, Codex and Antigravity also have `port`, the first port
-their hook server tries. A harness of your own is a section naming its class, `class = "file.py:Class"`, a `Harness`
-subclass in a file in the home; see [Harnesses](developers/harnesses.md).
+Each harness's settings, over its defaults. Every harness has `command`, the command that runs it, and `env`, extra
+environment for it alone. Claude Code, Codex and Antigravity also have `port`, the first port their hook server
+tries. To add a harness of your own, name its class, `class = "file.py:Class"`, a `Harness` subclass in a file in the
+home. See [Harnesses](developers/harnesses.md).
