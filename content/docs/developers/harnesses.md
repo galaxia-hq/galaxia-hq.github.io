@@ -892,10 +892,3 @@ Several tests hold the harnesses to this design:
 
 Set `GALAXIA_STUB_HARNESS` to run the stub (`stub/`) in every harness's place, in tests, test homes or a dry run on a
 copied home. Nothing real is then started or resumed.
-
-## Known limitations
-
-- A session run outside Galaxia's launcher has no record followed, because the watcher learns a session's record from
-  the launcher's URL.
-- Pi's and OpenCode's plugins record each call and answer, but none of the facts the Python hooks derive or follow, so
-  their questions and background tasks are unknown.
