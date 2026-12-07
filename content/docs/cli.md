@@ -13,7 +13,7 @@ given first (`galaxia --home DIR start`).
 
 | Command | What it does |
 |---|---|
-| `galaxia start` | Starts the platform in the background and opens its page, http://127.0.0.1:4200, returning once the page answers. `--port N` serves it on another port, and `--no-open` leaves the browser alone. `galaxia` alone does the same. |
+| `galaxia start [browser \| desktop]` | Starts the platform in the background, returning once its page answers, and opens the page, http://127.0.0.1:4200, in your browser (`browser`, the default) or in the [desktop app](quickstart.md#the-desktop-app) (`desktop`: the first time, this downloads Electron and builds the app). `--port N` serves it on another port, and `--no-open` opens it nowhere. |
 | `galaxia status` | Shows what is running. |
 | `galaxia stop` | Stops the page's server. Your actors keep running. |
 | `galaxia stop --all` | Stops everything, actors included. |

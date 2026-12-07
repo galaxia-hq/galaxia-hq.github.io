@@ -143,7 +143,7 @@ Two environment variables help while you develop:
 
 | Command | What it does |
 |---|---|
-| `galaxia [start] [--port N] [--no-open]` | starts the platform: the home's supervisor, unless it runs, and through it the log service, the agent service, the context and hook servers and the web server. It returns once the platform answers. |
+| `galaxia [start] [browser \| desktop] [--port N] [--no-open]` | starts the platform: the home's supervisor, unless it runs, and through it the log service, the agent service, the context and hook servers and the web server. It returns once the platform answers, and opens its page in the browser (the default) or in the desktop app, which it builds first (`galaxia/cli/desktop.py`); `--no-open` opens it nowhere. |
 | `galaxia stop [--all]` | stops the web server; its agents go on running in the supervisor. With `--all`, it stops everything: the web server, the agent service, the context service, the hook servers and every agent. |
 | `galaxia restart [--log] [--machines] [--agents] [--context] [--hooks] [--web]` | starts again what is named, on the code now on disk, and leaves the rest running (below). |
 | `galaxia status` | shows what runs: the supervisor, each of its processes, and where the platform listens. It exits with 1 when no platform runs. |
