@@ -18,7 +18,7 @@ the tools an executor serves:
 ## The manifest
 
 An executor is written like any other app (see [Standalone apps with Galaxia agents](standalone-apps.md) and
-[Inside Galaxia](inside-galaxia.md#the-backend)). An `[executor]` table, which has no keys, declares its role. The
+[Apps inside Galaxia](inside-galaxia.md#the-backend)). An `[executor]` table, which has no keys, declares its role. The
 Executor's manifest, cut down:
 
 ```toml

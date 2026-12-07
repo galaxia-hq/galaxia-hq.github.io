@@ -1,5 +1,5 @@
 ---
-title: Inside Galaxia
+title: Apps inside Galaxia
 outline: 3
 ---
 

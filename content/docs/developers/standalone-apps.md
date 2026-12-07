@@ -5,7 +5,7 @@ title: Standalone apps with Galaxia agents
 A standalone app is a program you start yourself, such as a script, a desktop app or a program on another machine,
 that connects to Galaxia and uses its agents. This page covers writing one: setting it up, working with agents, and
 everything an app specifies. It assumes you have Galaxia installed, and have read the [Overview](writing-an-app.md)
-for what an app is. [Inside Galaxia](inside-galaxia.md) covers what changes when the app is installed in Galaxia.
+for what an app is. [Apps inside Galaxia](inside-galaxia.md) covers what changes when the app is installed in Galaxia.
 
 ## The example: Messenger
 
@@ -46,8 +46,8 @@ input_schema = { type = "object", properties = { text = { type = "string" }, cha
 ```
 
 Only `name` is required. [The manifest in full](#the-manifest-in-full) lists every key. An app installed in Galaxia
-adds a `[backend]` (see [Inside Galaxia: the backend](inside-galaxia.md#the-backend)), and one with a panel adds a
-`[panel]` (see [Inside Galaxia: the panel](inside-galaxia.md#the-panel)).
+adds a `[backend]` (see [Apps inside Galaxia: the backend](inside-galaxia.md#the-backend)), and one with a panel adds a
+`[panel]` (see [Apps inside Galaxia: the panel](inside-galaxia.md#the-panel)).
 
 ### The program
 
@@ -424,8 +424,8 @@ it doesn't know, rather than skipping it.
 
 | Keys | Described in |
 |---|---|
-| `[backend]`, `[[schedules]]` | [Inside Galaxia: the backend](inside-galaxia.md#the-backend) |
-| `[panel]`, `[[handles]]` | [Inside Galaxia: the panel](inside-galaxia.md#the-panel) |
+| `[backend]`, `[[schedules]]` | [Apps inside Galaxia: the backend](inside-galaxia.md#the-backend) |
+| `[panel]`, `[[handles]]` | [Apps inside Galaxia: the panel](inside-galaxia.md#the-panel) |
 | `[[commands]]`, `[[menus]]`, `[[badges]]`, `[[status]]` | [Contributions](contributions.md) |
 | `[context_source]` | [Context sources](context-sources.md) |
 | `[executor]` | [Executors](executors.md) |
@@ -462,7 +462,7 @@ The calls are generated from the protocol's definition (in Python, `galaxia_app/
 | `notices` | `send` and `clear`: notifications to the user. Needs capability `notify`. |
 | `instances` | `close`: ends the instance, as when the user closes it. |
 | `settings` | `get` |
-| `panels` | `tell` and `count`, for an app with a panel. See [Inside Galaxia: the panel](inside-galaxia.md#the-programs-side). |
+| `panels` | `tell` and `count`, for an app with a panel. See [Apps inside Galaxia: the panel](inside-galaxia.md#the-programs-side). |
 | `docs` | The files shared live, edited by the user, the agents and the app together. Needs capability `docs`. See [An editor of the shared files](inside-galaxia.md#an-editor-of-the-shared-files). |
 | `edits` | `check`. See [Agents' edits](#agents-edits). |
 | `machines` | `port`: a port on the instance's machine, or on another, reachable from here. Needs capability `machines`. |
@@ -530,7 +530,7 @@ These are all the handlers a program can register. Each gets `here`, the instanc
 | `edits.guard` | `fn(here, path, caller)`, returning why the agent must not edit the file, or nothing | An agent is about to edit a file with its own tools. Needs capability `edit_guard`. |
 | `takes_over` | `fn(instance)`, returning how much it wants the instance | An instance of an app it `replaces` is open. |
 | `commands.handle(name)` | `fn(target)` | The user picks one of the app's commands. See [Contributions](contributions.md). |
-| `requests.get(path)` and the other routes, `panels.on_open`, `panels.on_close` | | The app's panel asks something, or opens or closes. See [Inside Galaxia: the panel](inside-galaxia.md#the-programs-side). |
+| `requests.get(path)` and the other routes, `panels.on_open`, `panels.on_close` | | The app's panel asks something, or opens or closes. See [Apps inside Galaxia: the panel](inside-galaxia.md#the-programs-side). |
 | `native.on_link` | `fn(link)` | The desktop app connects to the native pages a panel keeps. See [Native views](inside-galaxia.md#native-views). |
 
 A handler that raises a `GalaxiaError` answers with that error's kind, and a tool's error reaches the agent as an error

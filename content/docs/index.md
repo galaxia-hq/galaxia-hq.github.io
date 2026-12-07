@@ -45,7 +45,7 @@ context policies.
     - [Overview](developers/writing-an-app.md): what an app is, and the two ways it can run.
     - [Standalone apps with Galaxia agents](developers/standalone-apps.md): the main guide. An app as a program you
       run that connects to Galaxia, how it works with agents, and every manifest key.
-    - [Inside Galaxia](developers/inside-galaxia.md): what changes when Galaxia installs and runs your app, and the
+    - [Apps inside Galaxia](developers/inside-galaxia.md): what changes when Galaxia installs and runs your app, and the
       panel it shows in Galaxia's page.
     - [Testing an app](developers/testing-an-app.md): testing an app with Python and in a browser.
     - [The app protocol](developers/app-protocol.md): the protocol between Galaxia and its apps, for reference.

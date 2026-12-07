@@ -10,7 +10,7 @@ what it knows to their context. An app can run in two ways:
   managing their context itself. [Standalone apps with Galaxia agents](standalone-apps.md) is the main guide: setting
   an app up, working with agents, and everything an app specifies.
 - **Inside Galaxia:** installed in Galaxia, the same program becomes the app's backend, which Galaxia starts and keeps
-  running, and the app can show a panel beside the agents' conversations. [Inside Galaxia](inside-galaxia.md) covers
+  running, and the app can show a panel beside the agents' conversations. [Apps inside Galaxia](inside-galaxia.md) covers
   only what changes, so read the main guide first.
 
 Some apps play a special part: [context sources](context-sources.md) add to agents' context before each model call,
@@ -25,7 +25,7 @@ An app has up to three parts:
 |---|---|---|
 | The manifest, `app.toml` | What the app is, what it gives agents, and what it may do. | Always. |
 | The program | The app's code, in Python or TypeScript. A standalone app's program is one you run. Inside Galaxia, it is the app's backend, which Galaxia runs. | For anything that runs on the computer, such as its tools. An app whose panel answers all its tools needs none. |
-| The panel | A web page that Galaxia shows in a task. See [Inside Galaxia: the panel](inside-galaxia.md#the-panel). | For anything the user sees in Galaxia. |
+| The panel | A web page that Galaxia shows in a task. See [Apps inside Galaxia: the panel](inside-galaxia.md#the-panel). | For anything the user sees in Galaxia. |
 
 The program and the panel use the same `galaxia` object. Galaxia's app interface defines it once, as data: every call,
 the wire format, the manifest's format and the capability rules, with test vectors for them.
