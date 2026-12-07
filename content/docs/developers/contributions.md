@@ -10,6 +10,10 @@ An app can have contributions and no panel at all, as an app that only badges ac
 a panel, to give the user a way in from outside it. Either way, its manifest and backend are written as
 [Writing an app](writing-an-app.md) describes. This page covers what contributions add.
 
+Contributions only add to Galaxia's UI. A command runs when the user picks it, in a menu, in the command palette or on
+a status item, and agents are never offered one as a tool. What a command then does is the app's own code, so it can do
+whatever the app's capabilities allow, such as messaging an agent or opening the app's panel at a place.
+
 ## What an app declares
 
 ```toml

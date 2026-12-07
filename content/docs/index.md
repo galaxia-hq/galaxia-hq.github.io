@@ -34,7 +34,7 @@ Galaxia currently ships:
   [github.com/galaxia-hq](https://github.com/galaxia-hq), installed by Galaxia's first start. Chat, the list of
   actors, the new tab's page and Settings are Galaxia's own. You can write apps of your own and install them the same
   way, or use Galaxia's agents from an app you run outside it (see
-  [Apps outside Galaxia](developers/apps-outside-galaxia.md), and the example
+  [Writing an app](developers/writing-an-app.md), and the example
   [Messenger](https://github.com/galaxia-hq/Galaxia/tree/main/examples/messenger)).
 - **Context policy:** `proactive_context_manager`, Actor-Gatherer's policy.
 
@@ -49,13 +49,22 @@ Galaxia is extensible: you can write apps, add harnesses and write your own cont
 
 ## For developers
 
-- [Writing an app](developers/writing-an-app.md): everything an app specifies: its manifest, its backend in Python
-  or TypeScript, its panel, and what it may do.
-- Other kinds of app: [contributions](developers/contributions.md) to Galaxia's own screen,
-  [apps outside Galaxia](developers/apps-outside-galaxia.md), [context sources](developers/context-sources.md),
-  [executors](developers/executors.md) and [Galaxia's own apps](developers/galaxias-own-apps.md).
-- [Testing an app](developers/testing-an-app.md): an app's tests against an installed Galaxia, in Python and in a
-  browser.
-- [The app protocol](developers/app-protocol.md): the contract between Galaxia and its apps, for reference.
-- [Harnesses](developers/harnesses.md): how Galaxia runs a coding agent, and how to add one.
-- [Developing Galaxia](developers/developing-galaxia.md): working on Galaxia itself.
+- **Writing an app:**
+    - [Outside Galaxia](developers/writing-an-app.md): an app as a program you run, which connects to Galaxia and
+      uses its agents, and everything an app specifies.
+    - [Inside Galaxia: the backend](developers/inside-the-backend.md): what changes when the app is installed in
+      Galaxia, which runs its program.
+    - [Inside Galaxia: the panel](developers/inside-the-panel.md): a panel in Galaxia's page, beside the agents'
+      conversations.
+    - [Testing an app](developers/testing-an-app.md): an app's tests against an installed Galaxia, in Python and in a
+      browser.
+    - [The app protocol](developers/app-protocol.md): the contract between Galaxia and its apps, for reference.
+- **Apps for agents:** [context sources](developers/context-sources.md), which add to agents' context before each
+  model call, and [executors](developers/executors.md), which run agents' commands and file tools.
+- **Customizing Galaxia's UI:** [contributions](developers/contributions.md), an app's commands, menu items, badges
+  and status items on Galaxia's own screen.
+- **System apps:** [Galaxia's own apps](developers/galaxias-own-apps.md), which draw Galaxia's screen and use the
+  system tier.
+- **Working on Galaxia:**
+    - [Harnesses](developers/harnesses.md): how Galaxia runs a coding agent, and how to add one.
+    - [Developing Galaxia](developers/developing-galaxia.md): working on Galaxia itself.

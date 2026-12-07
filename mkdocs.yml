@@ -21,16 +21,20 @@ nav:
       - docs/index.md
       - docs/quickstart.md
       - docs/cli.md
-      - For developers:
+      - Writing an app:
           - docs/developers/writing-an-app.md
-          - Other kinds of app:
-              - docs/developers/contributions.md
-              - docs/developers/apps-outside-galaxia.md
-              - docs/developers/context-sources.md
-              - docs/developers/executors.md
-              - docs/developers/galaxias-own-apps.md
+          - docs/developers/inside-the-backend.md
+          - docs/developers/inside-the-panel.md
           - docs/developers/testing-an-app.md
           - docs/developers/app-protocol.md
+      - Apps for agents:
+          - docs/developers/context-sources.md
+          - docs/developers/executors.md
+      - Customizing Galaxia's UI:
+          - docs/developers/contributions.md
+      - System apps:
+          - docs/developers/galaxias-own-apps.md
+      - Working on Galaxia:
           - docs/developers/harnesses.md
           - docs/developers/developing-galaxia.md
 not_in_nav: |
