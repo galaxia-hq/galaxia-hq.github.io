@@ -56,5 +56,45 @@
   }
   window.addEventListener('scroll', spy, { passive: true }); spy();
 })();
+(function () {
+  // Code in two languages: a <div class="langs" markdown> holding one block for each, in the order its data-langs
+  // names them (by default Python, then TypeScript). Tabs above it show one; the choice holds for every such block of
+  // every page, kept in localStorage. With no script, every block shows.
+  var KEY = 'galaxia-docs-lang', boxes = [];
+  document.querySelectorAll('main.doc .langs').forEach(function (box) {
+    var blocks = Array.prototype.filter.call(box.children, function (c) { return c.matches('.highlight, pre'); });
+    var names = (box.getAttribute('data-langs') || 'Python|TypeScript').split('|');
+    if (blocks.length < 2) return;
+    var bar = document.createElement('div');
+    bar.className = 'langs-tabs';
+    bar.setAttribute('role', 'tablist');
+    names.slice(0, blocks.length).forEach(function (name) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = name;
+      b.setAttribute('role', 'tab');
+      b.onclick = function () {
+        var top = bar.getBoundingClientRect().top;   // the tabs stay where they were as the blocks change height
+        pick(name);
+        window.scrollBy(0, bar.getBoundingClientRect().top - top);
+        try { localStorage.setItem(KEY, name); } catch (e) {}
+      };
+      bar.appendChild(b);
+    });
+    box.insertBefore(bar, box.firstChild);
+    box.classList.add('tabbed');
+    boxes.push({ blocks: blocks, names: names, tabs: bar.children });
+  });
+  function pick(name) {
+    boxes.forEach(function (b) {
+      var at = Math.max(0, b.names.indexOf(name));
+      b.blocks.forEach(function (el, i) { el.hidden = i !== at; });
+      Array.prototype.forEach.call(b.tabs, function (t, i) { t.setAttribute('aria-selected', String(i === at)); });
+    });
+  }
+  var kept = null;
+  try { kept = localStorage.getItem(KEY); } catch (e) {}
+  if (boxes.length) pick(kept || 'Python');
+})();
 </script>
 {% endblock %}

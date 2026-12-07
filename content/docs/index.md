@@ -34,7 +34,7 @@ Galaxia currently ships:
   [github.com/galaxia-hq](https://github.com/galaxia-hq), installed by Galaxia's first start. Chat, the list of
   actors, the new tab's page and Settings are Galaxia's own. You can write apps of your own and install them the same
   way, or use Galaxia's agents from an app you run outside it (see
-  [Apps Galaxia did not start](developers/writing-an-app.md#apps-galaxia-did-not-start), and the example
+  [Apps outside Galaxia](developers/apps-outside-galaxia.md), and the example
   [Messenger](https://github.com/galaxia-hq/Galaxia/tree/main/examples/messenger)).
 - **Context policy:** `proactive_context_manager`, Actor-Gatherer's policy.
 
@@ -49,10 +49,11 @@ Galaxia is extensible: you can write apps, add harnesses and write your own cont
 
 ## For developers
 
-- [Writing an app](developers/writing-an-app.md): an app's manifest, its backend in Python, its panel, and what it
-  may do.
-- [TypeScript backends](developers/typescript-backends.md): the same backend written in TypeScript.
-- [The panel kit](developers/panel-kit.md): what every app's panel is built with, and how to test a panel.
+- [Writing an app](developers/writing-an-app.md): everything an app specifies: its manifest, its backend in Python
+  or TypeScript, its panel, and what it may do.
+- Other kinds of app: [contributions](developers/contributions.md) to Galaxia's own screen,
+  [apps outside Galaxia](developers/apps-outside-galaxia.md), [context sources](developers/context-sources.md),
+  [executors](developers/executors.md) and [Galaxia's own apps](developers/galaxias-own-apps.md).
 - [Testing an app](developers/testing-an-app.md): an app's tests against an installed Galaxia, in Python and in a
   browser.
 - [The app protocol](developers/app-protocol.md): the contract between Galaxia and its apps, for reference.

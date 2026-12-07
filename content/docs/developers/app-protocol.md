@@ -117,7 +117,7 @@ Galaxia generates these from `definition.json` and checks each one so that it ne
 
 - the panel kit's TypeScript types, `galaxia.d.ts` (and `galaxia-system.d.ts` for the system tier);
 - the Python SDK's calls, in `galaxia_app` (`calls.py`, and `system.py` for the system tier);
-- the Node SDK's calls, for both tiers (see [TypeScript backends](typescript-backends.md));
+- the Node SDK's calls, for both tiers (see [Writing an app](writing-an-app.md#python-and-typescript));
 - the public contract as JSON Schema, printed by `python -m galaxia_interface.schema` (add `--system` for the system
   tier).
 

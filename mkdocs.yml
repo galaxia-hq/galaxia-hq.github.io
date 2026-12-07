@@ -23,8 +23,12 @@ nav:
       - docs/cli.md
       - For developers:
           - docs/developers/writing-an-app.md
-          - docs/developers/typescript-backends.md
-          - docs/developers/panel-kit.md
+          - Other kinds of app:
+              - docs/developers/contributions.md
+              - docs/developers/apps-outside-galaxia.md
+              - docs/developers/context-sources.md
+              - docs/developers/executors.md
+              - docs/developers/galaxias-own-apps.md
           - docs/developers/testing-an-app.md
           - docs/developers/app-protocol.md
           - docs/developers/harnesses.md
@@ -46,7 +50,7 @@ markdown_extensions:
   - toc:
       toc_depth: "2-3"
 extra:
-  css_version: 9
+  css_version: 10
   github: https://github.com/galaxia-hq
   code: https://github.com/galaxia-hq/Galaxia
   # Who writes posts: a post's front matter names them by these keys (authors: [sepanta, kerem]).

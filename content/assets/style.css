@@ -114,6 +114,16 @@ main a code { background: none; padding: 0; }
 :is(main.post, main.doc) pre code { color: inherit; background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal;
   white-space: pre; }
 :is(main.post, main.doc) .highlight pre { margin: 1.5em 0; }
+/* code in two languages: tabs on top of the block shown (docs.html) */
+main.doc .langs { margin: 1.5em 0; }
+main.doc .langs-tabs { display: flex; gap: 2px; font: 600 0.8rem Inter, system-ui, sans-serif; }
+main.doc .langs-tabs button { font: inherit; color: var(--muted); background: none; border: 1px solid transparent;
+  border-bottom: 0; border-radius: 0.25rem 0.25rem 0 0; padding: 0.35em 0.9em; cursor: pointer; }
+main.doc .langs-tabs button:hover { color: var(--fg); }
+main.doc .langs-tabs button[aria-selected="true"] { color: var(--fg); background: var(--code-bg);
+  border-color: var(--code-border); position: relative; top: 1px; }
+main.doc .langs.tabbed pre { margin: 0; border-top-left-radius: 0; }
+main.doc .langs:not(.tabbed) pre { margin: 0.75em 0; }
 /* tables */
 :is(main.post, main.doc) table { display: block; overflow-x: auto; border-collapse: collapse; width: 100%; margin: 0 0 1.2em;
   font: 0.92rem/1.5 Inter, system-ui, sans-serif; }

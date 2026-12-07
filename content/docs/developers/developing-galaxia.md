@@ -74,8 +74,8 @@ build.mjs               the front end's build
 ```
 
 The front end's imports between packages are linted (`eslint.config.mjs`). The other developer pages go deeper into
-parts of this tree: [The app protocol](app-protocol.md) for `galaxia/platform/protocols/`, [Panel kit](panel-kit.md)
-for `frontend/packages/kit/`, [Writing an app](writing-an-app.md) for `galaxia/sdk/`, and
+parts of this tree: [The app protocol](app-protocol.md) for `galaxia/platform/protocols/`,
+[Writing an app](writing-an-app.md) for `galaxia/sdk/`, `frontend/packages/app/` and `frontend/packages/kit/`, and
 [Testing an app](testing-an-app.md) for `galaxia/testing/`.
 
 ## Set up a checkout
