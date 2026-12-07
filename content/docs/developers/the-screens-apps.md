@@ -11,9 +11,9 @@ There are two ways to customize Galaxia's UI:
 
 - **Change one of these apps.** They are [Galaxia's own apps](galaxias-own-apps.md), written like any other app but
   with access to the system tier. Changing one means changing Galaxia: see [Changing one](#changing-one).
-- **Add to them from any app** with [contributions](contributions.md): commands in their menus and in the command
+- **Add to them from any app** with [UI extensions](ui-extensions.md): commands in their menus and in the command
   palette, badges on agents' rows, and items in the top bar. These apps draw them, each at its own
-  [contribution points](contributions.md#contribution-points).
+  [extension points](ui-extensions.md#extension-points).
 
 ## The screen's places
 
@@ -33,7 +33,7 @@ that holds one app, the second one found is marked broken and doesn't open. [Set
 
 ## The apps
 
-For each app, this section gives what it draws, what the user can set in it, which contribution points it draws, and
+For each app, this section gives what it draws, what the user can set in it, which extension points it draws, and
 the system capabilities it uses (see [The system tier](galaxias-own-apps.md#the-system-tier)). Each panel is written in
 TypeScript with React, in `apps/<name>/panel/src/`.
 
@@ -43,7 +43,7 @@ The list at the left of the screen (`side`): each group's folders, tasks, agents
 rail of them. Its popups are an item's hover card (`card`), its menus (`menu`) and the box that starts an agent
 (`start`).
 
-- **Contribution points it draws:** `actor.row`, menus and badges on each agent's row; `task`, a task's menu.
+- **Extension points it draws:** `actor.row`, menus and badges on each agent's row; `task`, a task's menu.
 - **System capabilities:**
     - `home`: follows the home's groups, tasks, agents and apps;
     - `organize`: makes, moves and closes folders, groups and tasks, saves agents for later, and renames, puts to sleep
@@ -61,7 +61,7 @@ small form (`compact`).
 
 - **What the user sets:** `earlier_turns`, how a conversation's turns before the latest one start: the user's messages
   only (`messages`, the default), or whole (`whole`).
-- **Contribution points it draws:** `actor.pane`, the menu of an agent's pane.
+- **Extension points it draws:** `actor.pane`, the menu of an agent's pane.
 - **System capabilities:** `chat` (the agent's conversation and terminal, and messages, answers and stops sent as the
   user), `notifications` and `contributions`.
 - **Its code:** `apps/chat/panel/`, and a TypeScript backend, `apps/chat/backend/`, which works out what Chat shows of
@@ -88,7 +88,7 @@ notifications.
 
 - **What the user sets:** `actors` ("Actors too"), whether agents waiting or stopped also pop up, not only apps'
   notifications; and `system` ("On this computer too"). Both are on by default.
-- **Contribution points it draws:** `notice`, a notification's menu.
+- **Extension points it draws:** `notice`, a notification's menu.
 - **System capabilities:** `home`, `layout` (what the page shows; showing an agent), `notifications` (opening a
   notification, and showing the computer's own) and `contributions`.
 - **Its code:** `apps/notifications/panel/`.
@@ -129,7 +129,7 @@ menu. Its links open it at a place: `ag://settings/general`, `model` (the Gather
 ## What the page draws itself
 
 The page, `frontend/compositor/` in Galaxia's repository, draws the frame that holds these apps. It also draws four
-contribution points:
+extension points:
 
 - the top bar, with each app's `status` items and the Monitor's button;
 - the tabs, with the `tab` menu;

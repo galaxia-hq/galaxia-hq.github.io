@@ -42,7 +42,7 @@ says.
 | `config` | Galaxia's settings, such as the Gatherer's model (`config.*`). |
 | `manage_apps` | Installing, updating and removing apps, the machines Galaxia reaches, and updating Galaxia itself. |
 | `notifications` | Showing and settling notifications, and the computer's own (`notify.*`). |
-| `contributions` | Drawing other apps' [contributions](contributions.md). `contributions.watch` streams what every app contributes, as it changes. `commands.run(app, command, target)` runs a command the user picked, and is refused unless the app offers that command there and `target` has the point's shape. |
+| `contributions` | Drawing other apps' [UI extensions](ui-extensions.md). `contributions.watch` streams every app's UI extensions, as they change. `commands.run(app, command, target)` runs a command the user picked, and is refused unless the app offers that command there and `target` has the point's shape. |
 
 The system tier isn't part of the protocol: none of it is in the protocol's schema, the SDKs' public types or
 `galaxia.d.ts`. It can change in any commit, because its only callers are built and tested with it in Galaxia's

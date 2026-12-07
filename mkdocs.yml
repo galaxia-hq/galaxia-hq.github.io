@@ -34,7 +34,7 @@ nav:
           - docs/developers/galaxias-own-apps.md
       - Customizing Galaxia's UI:
           - docs/developers/the-screens-apps.md
-          - docs/developers/contributions.md
+          - docs/developers/ui-extensions.md
       - Working on Galaxia:
           - docs/developers/harnesses.md
           - docs/developers/developing-galaxia.md

@@ -55,7 +55,7 @@ context policies.
 - **Customizing Galaxia's UI:**
     - [The screen's apps](developers/the-screens-apps.md): the Sidebar, Chat, the Launcher, Notifications, the
       Monitor, Groups and Settings, and how to change one.
-    - [Contributions](developers/contributions.md): commands, menu items, badges and status items that any app adds
+    - [UI extensions](developers/ui-extensions.md): commands, menu items, badges and status items that any app adds
       to Galaxia's UI.
 - **Working on Galaxia:**
     - [Harnesses](developers/harnesses.md): how Galaxia runs a coding agent, and how to add one.

@@ -15,7 +15,7 @@ what it knows to their context. An app can run in two ways:
 
 Some apps play a special part: [context sources](context-sources.md) add to agents' context before each model call,
 and [executors](executors.md) run agents' commands and file tools. Any app can also add commands, menu items and
-badges to Galaxia's UI with [contributions](contributions.md).
+badges to Galaxia's own screen: see [UI extensions](ui-extensions.md).
 
 ## What an app is
 

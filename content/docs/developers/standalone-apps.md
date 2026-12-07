@@ -426,7 +426,7 @@ it doesn't know, rather than skipping it.
 |---|---|
 | `[backend]`, `[[schedules]]` | [Apps inside Galaxia: the backend](inside-galaxia.md#the-backend) |
 | `[panel]`, `[[handles]]` | [Apps inside Galaxia: the panel](inside-galaxia.md#the-panel) |
-| `[[commands]]`, `[[menus]]`, `[[badges]]`, `[[status]]` | [Contributions](contributions.md) |
+| `[[commands]]`, `[[menus]]`, `[[badges]]`, `[[status]]` | [UI extensions](ui-extensions.md) |
 | `[context_source]` | [Context sources](context-sources.md) |
 | `[executor]` | [Executors](executors.md) |
 | `[panel] slot` other than `"panel"` | [The screen's places](the-screens-apps.md#the-screens-places) |
@@ -466,7 +466,7 @@ The calls are generated from the protocol's definition (in Python, `galaxia_app/
 | `docs` | The files shared live, edited by the user, the agents and the app together. Needs capability `docs`. See [An editor of the shared files](inside-galaxia.md#an-editor-of-the-shared-files). |
 | `edits` | `check`. See [Agents' edits](#agents-edits). |
 | `machines` | `port`: a port on the instance's machine, or on another, reachable from here. Needs capability `machines`. |
-| `badges` | `set`. See [Contributions](contributions.md). |
+| `badges` | `set`. See [UI extensions](ui-extensions.md). |
 
 The unbound `galaxia` object has what belongs to the app as a whole:
 
@@ -474,7 +474,7 @@ The unbound `galaxia` object has what belongs to the app as a whole:
 - `data.folder()`: the app's own folder, `<home>/apps/<name>/data`;
 - `data.home()`: the home's folder;
 - `settings.get()` and `events.on(...)`;
-- `status.set(...)`, for a [contribution](contributions.md) in the top bar;
+- `status.set(...)`, for a [status item](ui-extensions.md) in the top bar;
 - `machines.list()`, `machines.add(...)` and `machines.remove(...)`: the machines Galaxia reaches, with capability
   `machines`;
 - `galaxia.app`, `galaxia.label`, `galaxia.connected`, and in TypeScript `galaxia.protocol`.
@@ -529,7 +529,7 @@ These are all the handlers a program can register. Each gets `here`, the instanc
 | `events.on(types)` | `fn(here, event)` | An event of these types is stored, in any open instance. See [Events](#events). |
 | `edits.guard` | `fn(here, path, caller)`, returning why the agent must not edit the file, or nothing | An agent is about to edit a file with its own tools. Needs capability `edit_guard`. |
 | `takes_over` | `fn(instance)`, returning how much it wants the instance | An instance of an app it `replaces` is open. |
-| `commands.handle(name)` | `fn(target)` | The user picks one of the app's commands. See [Contributions](contributions.md). |
+| `commands.handle(name)` | `fn(target)` | The user picks one of the app's commands. See [UI extensions](ui-extensions.md). |
 | `requests.get(path)` and the other routes, `panels.on_open`, `panels.on_close` | | The app's panel asks something, or opens or closes. See [Apps inside Galaxia: the panel](inside-galaxia.md#the-programs-side). |
 | `native.on_link` | `fn(link)` | The desktop app connects to the native pages a panel keeps. See [Native views](inside-galaxia.md#native-views). |
 

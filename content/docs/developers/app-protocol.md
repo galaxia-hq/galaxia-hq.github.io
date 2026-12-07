@@ -20,7 +20,7 @@ galaxia/platform/protocols/
   definition.schema.json   the format of definition.json
   capabilities.json        each capability, its tier, and the words the user is shown
   manifest.schema.json     the format of app.toml, as JSON Schema
-  contributions.json       the contribution points: what a command picked at each is given, and the facts a
+  contributions.json       the extension points: what a command picked at each is given, and the facts a
                            menu's `when` there may test
   vectors/
     capabilities.json      a manifest, a call and its context -> allowed, or the kind of error
@@ -31,7 +31,7 @@ galaxia/platform/protocols/
 ```
 
 In Python, the package `galaxia_interface` holds the codecs and checks: the wire, frames, errors, links, schedules,
-events, the manifest reader, the capability check and the contribution points. It uses only the standard library and
+events, the manifest reader, the capability check and the extension points. It uses only the standard library and
 carries its own copy of the data. `galaxia_app`, the Python SDK, is built on it. Galaxia's platform, written in
 TypeScript, reads the same data through `@galaxia/protocol` (`frontend/packages/protocol`), applies the same rules and
 passes the same vectors.
@@ -316,7 +316,7 @@ written like `tools[0].name`.
 [The manifest in full](standalone-apps.md#the-manifest-in-full) lists every key, and
 [How a manifest is checked](standalone-apps.md#how-a-manifest-is-checked) gives the rules that the schema can't express.
 Each kind of key's own rules are on its page: [Schedules](inside-galaxia.md#schedules),
-[Contributions](contributions.md#what-an-app-declares), [Context sources](context-sources.md#the-manifest),
+[UI extensions](ui-extensions.md#what-an-app-declares), [Context sources](context-sources.md#the-manifest),
 [Executors](executors.md#the-manifest), and [Link forms](#link-forms) above. A `[panel] slot` other than `panel`, like
 a system capability, is refused unless the app is first party. The Notepad example's `tests/apps/notepad/app.toml`, in
 Galaxia's repository, uses most of the keys.
@@ -328,14 +328,14 @@ source serves, one JSON object per line. Each connection's first request is a `h
 source. The `galaxia_app.context_source` module documents the rest, and [Context sources](context-sources.md) describes
 how to write one.
 
-## Contributions
+## UI extensions
 
-[Contributions](contributions.md) describes the `[[commands]]`, `[[menus]]`, `[[badges]]` and `[[status]]` an app
-declares, the contribution points, `when` expressions and icons. `contributions.json` defines the points: what a
+[UI extensions](ui-extensions.md) describes the `[[commands]]`, `[[menus]]`, `[[badges]]` and `[[status]]` an app
+declares, the extension points, `when` expressions and icons. `contributions.json` defines the points: what a
 command picked at each is given, and the facts a `when` there may test. In a `when`, a fact's name is lowercase
 letters, digits and `_`.
 
-A command runs in the backend's `command` handler (`galaxia.commands.handle(name, fn)`). Drawing contributions is the
+A command runs in the backend's `command` handler (`galaxia.commands.handle(name, fn)`). Drawing UI extensions is the
 system tier's work, with the capability `contributions`: `contributions.watch` and `commands.run` (see
 [The system tier](galaxias-own-apps.md#the-system-tier)).
 
