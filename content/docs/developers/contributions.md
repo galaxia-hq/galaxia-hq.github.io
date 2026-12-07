@@ -4,7 +4,9 @@ title: Contributions
 
 (1.4) A contribution is something an app adds to Galaxia's own screen, outside any panel: a command in an actor's menu
 or in the command palette, a badge on actors' rows, or an item in the top bar. An app declares its contributions in its
-manifest, and Galaxia draws them in its own style, much as a VS Code extension declares its `contributes`.
+manifest, and Galaxia draws them in its own style, much as a VS Code extension declares its `contributes`. The
+[screen's apps](the-screens-apps.md) draw them, and the page draws those of the top bar, the tabs, the panels'
+frames and the command palette.
 
 An app can have contributions and no panel at all, as an app that only badges actors does. Or it can have them beside
 a panel, to give the user a way in from outside it. Either way, its manifest and backend are written as

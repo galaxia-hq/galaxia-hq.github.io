@@ -29,10 +29,11 @@ nav:
       - Apps for agents:
           - docs/developers/context-sources.md
           - docs/developers/executors.md
-      - Customizing Galaxia's UI:
-          - docs/developers/contributions.md
       - System apps:
           - docs/developers/galaxias-own-apps.md
+      - Customizing Galaxia's UI:
+          - docs/developers/the-screens-apps.md
+          - docs/developers/contributions.md
       - Working on Galaxia:
           - docs/developers/harnesses.md
           - docs/developers/developing-galaxia.md

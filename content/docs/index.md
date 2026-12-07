@@ -59,10 +59,13 @@ Galaxia is extensible: you can write apps, add harnesses and write your own cont
     - [The app protocol](developers/app-protocol.md): the contract between Galaxia and its apps, for reference.
 - **Apps for agents:** [context sources](developers/context-sources.md), which add to agents' context before each
   model call, and [executors](developers/executors.md), which run agents' commands and file tools.
-- **Customizing Galaxia's UI:** [contributions](developers/contributions.md), an app's commands, menu items, badges
-  and status items on Galaxia's own screen.
 - **System apps:** [Galaxia's own apps](developers/galaxias-own-apps.md), which draw Galaxia's screen and use the
   system tier.
+- **Customizing Galaxia's UI:**
+    - [The screen's apps](developers/the-screens-apps.md): the Sidebar, Chat, the Launcher, Notifications, the
+      Monitor, Groups and Settings, the places they draw in, and how to change one.
+    - [Contributions](developers/contributions.md): an app's commands, menu items, badges and status items on the
+      screen's apps and the top bar.
 - **Working on Galaxia:**
     - [Harnesses](developers/harnesses.md): how Galaxia runs a coding agent, and how to add one.
     - [Developing Galaxia](developers/developing-galaxia.md): working on Galaxia itself.

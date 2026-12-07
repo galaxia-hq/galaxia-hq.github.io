@@ -8,35 +8,23 @@ SDKs and panel kit. Two things are theirs alone: they may draw in the screen's o
 **system tier**, calls that only Galaxia's own apps may make.
 
 An app is one of Galaxia's own (first party) when it is read from a folder of its own directly in that `apps/` folder.
-A test makes an app first party by putting its folder in a folder that `GALAXIA_FIRST_PARTY_APPS` names.
+A test makes an app first party by putting its folder in a folder that `GALAXIA_FIRST_PARTY_APPS` names. Galaxia's own
+apps can't be uninstalled.
+
+The apps that draw the screen, the places they draw in (their `[panel] slot`), and how to change one are described in
+[The screen's apps](the-screens-apps.md).
 
 | App | Where it draws | What it does |
 |---|---|---|
-| Chat | `agent`: every agent's pane | An agent's conversation, and the user's messages to it. |
-| Sidebar | `side` | The list of groups, tasks and actors. |
-| Launcher | `new_tab` | A new tab's page, with the box that starts an actor. |
-| Monitor | `overlay` | What every actor is doing, over the whole screen. |
-| Groups | `overlay` | Groups and folders, arranged. |
-| Notifications | `corner` | Notifications, in the bottom right corner. |
-| Settings | a panel | Galaxia's settings, its apps and its machines. |
+| [Chat](the-screens-apps.md#chat) | `agent`: every agent's pane | An agent's conversation, and the user's messages to it. |
+| [Sidebar](the-screens-apps.md#the-sidebar) | `side` | The list of groups, tasks and agents. |
+| [Launcher](the-screens-apps.md#the-launcher) | `new_tab` | A new tab's page, with the box that starts an agent. |
+| [Monitor](the-screens-apps.md#the-monitor) | `overlay` | What every agent is doing, over the whole screen. |
+| [Groups](the-screens-apps.md#groups) | `overlay` | Groups and folders, arranged. |
+| [Notifications](the-screens-apps.md#notifications) | `corner` | Notifications, in the bottom right corner. |
+| [Settings](the-screens-apps.md#settings) | a panel | Galaxia's settings, its apps and its machines. |
 | Executor | no panel | Agents' commands and file tools. See [Executors](executors.md). |
 | File activity | no panel | Which files agents' calls read and changed. See [Context sources](context-sources.md). |
-
-## The screen's own places
-
-(1.4) `[panel] slot` says where an app's panel draws. Any app's panel can be `"panel"`, the default, a panel of a task.
-The other slots are the screen's own places, each for a first-party app alone:
-
-| Slot | Where it draws |
-|---|---|
-| `side` | A column at the left of the screen. One app. |
-| `corner` | The bottom right corner, as tall as `ui.compactHeight` asks (0: hidden). One app. |
-| `new_tab` | A new tab's page. One app. |
-| `overlay` | Over the whole screen while it is open, opened from the command palette or by the page, and closed by Esc or `ui.close`. Any number of apps, one shown at a time. |
-| `agent` | Every agent's pane: a panel for each, bound to no instance, which the page tells its agent (`ui.pane`). One app. |
-
-A slot's app has one instance, the home's own, in no group, which the compositor opens. Where two apps ask for a slot
-that has room for one, the second is refused.
 
 ## The system tier
 
