@@ -26,7 +26,7 @@ An app has up to three parts:
 | Part | What it is | When it is needed |
 |---|---|---|
 | The manifest, `app.toml` | What the app is, what it gives agents, and what it may do. | Always. |
-| The program | The app's code, in Python or TypeScript. Outside Galaxia it is a program you run; inside Galaxia it is the app's backend, which Galaxia runs. | For anything that runs on the computer, such as tools and schedules. An app whose tools its panel answers needs none. |
+| The program | The app's code, in Python or TypeScript. Outside Galaxia it is a program you run; inside Galaxia it is the app's backend, which Galaxia runs. | For anything that runs on the computer, such as its tools. An app whose tools its panel answers needs none. |
 | The panel | A web page that Galaxia shows in a task. See [Inside Galaxia: the panel](inside-the-panel.md). | For anything the user sees in Galaxia. |
 
 The program and the panel use the same `galaxia` object, at protocol version 1.11. That object is defined once, as
@@ -464,12 +464,6 @@ doesn't have is refused, not skipped.
 |---|---|
 | `[[events]]` | An event type of the app's own, in the group's log. `name` is `<app>.<what>`, `properties` are the properties it is looked up by, and `description` says what it holds. See [Events](#events). |
 
-### What runs on its own
-
-| Key | Meaning |
-|---|---|
-| `[[schedules]]` | Work the program does on its own, at set times. See [Schedules](#schedules). |
-
 ### What the user sets
 
 | Key | Meaning |
@@ -486,7 +480,7 @@ doesn't have is refused, not skipped.
 
 | Keys | Described in |
 |---|---|
-| `[backend]` | [Inside Galaxia: the backend](inside-the-backend.md) |
+| `[backend]`, `[[schedules]]` | [Inside Galaxia: the backend](inside-the-backend.md) |
 | `[panel]`, `[[handles]]` | [Inside Galaxia: the panel](inside-the-panel.md) |
 | `[[commands]]`, `[[menus]]`, `[[badges]]`, `[[status]]` | [Contributions](contributions.md) |
 | `[context_source]` | [Context sources](context-sources.md) |
@@ -511,13 +505,13 @@ Galaxia checks a manifest each time it reads it. It refuses one that is wrong, s
 
 - the protocol that `galaxia` asks for is one this Galaxia can run. This is checked before anything else, so an app
   that needs a newer Galaxia is refused for that reason, and not for a key only the newer protocol knows;
-- no name is given twice: tools, event types, an event's properties, link forms, schedules and settings;
+- no name is given twice: tools, event types, an event's properties, link forms and settings;
 - a tool's name, as agents see it (`<app>_<tool>`), is 64 characters at most;
 - a tool that the backend answers has a `[backend]`, and one that the panel answers has a `[panel]`, for an app
   installed in Galaxia;
 - the files it names (`[panel] entry`, `mark`, `instructions_file`, `tools_file`) are in the app's folder, and exist;
-- `asked.pattern` is a regular expression, a schedule's `every` is one minute at least and its `timezone` a time zone,
-  `replaces` doesn't name the app itself, and a setting's `default` is a value of its type.
+- `asked.pattern` is a regular expression, `replaces` doesn't name the app itself, and a setting's `default` is a
+  value of its type.
 
 ## Calls and handlers
 
@@ -601,7 +595,6 @@ These are all the handlers a program can register. Each is given `here`, the ins
 | `instances.on_show` | `fn(here, link)` | (1.8) The user asks to see an app with a window of its own. See [A window of its own](#a-window-of-its-own). |
 | `settings.on_change` | `fn(settings)` | The user changes the app's settings. See [Settings](#settings). |
 | `events.on(types)` | `fn(here, event)` | An event of these types is stored, in any open instance. See [Events](#events). |
-| `schedules.on(name)` | `fn(due)`, returning the seconds until a retry, or nothing | One of the app's `[[schedules]]` is due. See [Schedules](#schedules). |
 | `edits.guard` | `fn(here, path, caller)`, returning why the agent must not edit the file, or nothing | An agent is about to edit a file with its own tools. Needs capability `edit_guard`. |
 | `takes_over` | `fn(instance)`, returning how much it wants the instance | An instance of an app it `replaces` is open. |
 | `commands.handle(name)` | `fn(target)` | (1.4) The user picks one of the app's commands. See [Contributions](contributions.md). |
@@ -650,51 +643,6 @@ the program reconnects. It stops when its instance closes.
 default (or, the first time, its `from_config` value). The Apps page shows the settings in the app's details, and checks
 each value against its type. When the user changes a setting, the `settings.on_change` handler is called with all of
 them.
-
-## Schedules
-
-A schedule is work the program does on its own, at set times:
-
-```toml
-[[schedules]]
-name = "digest"
-at = "08:30"                      # a time of day, or a list of them; or every = "30m"
-days = ["mon", "wed", "fri"]      # none: every day
-timezone = "America/Los_Angeles"  # none: the computer's
-catch_up = true                   # a run missed while the computer was asleep: run once on waking
-```
-
-| Key | Meaning |
-|---|---|
-| `name` | The schedule's name, which its handler is registered for. |
-| `at` | A time of day, `HH:MM` on a 24-hour clock, or a list of them. |
-| `every` | Instead of `at`: `90s`, `30m` or `6h`, one minute at least, counted from midnight of each day it runs (`6h` is 00:00, 06:00, 12:00 and 18:00). |
-| `days` | The days it runs, as the first three letters of each day's name. None: every day. |
-| `timezone` | An IANA time zone's name. None: the computer's. |
-| `catch_up` | Whether a missed run is run once on waking. By default, true. |
-
-The handler is given the time the run was due, and returns the seconds until it should be tried again, or nothing when
-it is done:
-
-<div class="langs" markdown>
-
-```python
-@galaxia.schedules.on("digest")
-def digest(due):
-    if not send_digest():
-        return 600                     # try again in 10 minutes
-```
-
-```ts
-galaxia.schedules.on("digest", async (due) => {
-  if (!(await sendDigest())) return 600; // try again in 10 minutes
-});
-```
-
-</div>
-
-A program outside Galaxia runs its schedules on its own clock, connected or not, and keeps their state in its data
-folder. Inside Galaxia, Galaxia runs them (see [Inside Galaxia: the backend](inside-the-backend.md)).
 
 ## Access control
 
@@ -786,7 +734,7 @@ await fake.close();
 </div>
 
 - The fake drives every handler: `open`, `close`, `sleep`, `folded`, `attach`, `detach`, `tool`, `text`, `request`
-  (with `panel=` to ask as a panel would), `json`, `guard`, `scheduled`, `takes_over`, `native`, `panel_open`,
+  (with `panel=` to ask as a panel would), `json`, `guard`, `takes_over`, `native`, `panel_open`,
   `panel_close`, `set_settings`, `reattach`, and (1.4) `command`.
 - It answers every call, and records what the app did: the rows it stored, what it told agents, its notices, the
   messages it sent, every call, and the calls Galaxia would have refused.

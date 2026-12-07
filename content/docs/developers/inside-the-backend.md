@@ -16,7 +16,6 @@ changes, and what an installed backend gains.
 | Its manifest | Sent when it connects. | Read from the app's folder, `<home>/apps/<name>/app.toml`, with a `[backend]`. |
 | Its capabilities | Declared in the manifest it connects with. | Shown to the user, who approves them, before the app is installed. |
 | While it isn't running | Its tools answer that it isn't running, until it connects again. | Galaxia starts it. |
-| Schedules | It runs them on its own clock. | Galaxia runs them, and calls its handler when one is due. |
 | A file it answers with | Sent as its bytes. | Served by Galaxia from disk, with ranges. |
 | Its environment | Whatever you run it in. | Its own, made when it is installed. |
 
@@ -126,8 +125,7 @@ that imports the SDK is not an app: its `connect()` fails with a `GalaxiaError` 
 
 ## What Galaxia does for it
 
-- **Its schedules:** Galaxia runs the app's `[[schedules]]` and calls its `schedules.on` handler when one is due. With
-  `catch_up`, a run missed while Galaxia was off, or the computer asleep, is run once on waking.
+- **Its schedules:** Galaxia runs the app's `[[schedules]]`. See [Schedules](#schedules).
 - **Its files:** `Response.file_at(path, media_type, filename, download=False)` (in TypeScript,
   `Response.fileAt(path, { mediaType, filename, download, root })`) answers a request with a file on disk that Galaxia
   serves itself, with ranges, so a video can seek and a large PDF loads in parts. The bytes never go through the
@@ -137,6 +135,53 @@ that imports the SDK is not an app: its `connect()` fails with a `GalaxiaError` 
   supervisor, and the backend can run processes of its own there, which keep running while the backend restarts.
   Galaxia's Executor app runs agents' background commands this way.
 - **Its capabilities:** the user approves them when the app is installed, and the Apps page shows them.
+
+## Schedules
+
+An installed app can have Galaxia run work for it at set times, such as fetching a feed each morning. Galaxia calls
+the backend's `schedules.on` handler when a schedule is due, starting the backend first if it isn't running. Each
+schedule is declared in the manifest:
+
+```toml
+[[schedules]]
+name = "digest"
+at = "08:30"                      # a time of day, or a list of them; or every = "30m"
+days = ["mon", "wed", "fri"]      # none: every day
+timezone = "America/Los_Angeles"  # none: the computer's
+catch_up = true                   # a run missed while Galaxia was off or the computer asleep: run once on waking
+```
+
+| Key | Meaning |
+|---|---|
+| `name` | The schedule's name, which its handler is registered for. |
+| `at` | A time of day, `HH:MM` on a 24-hour clock, or a list of them. |
+| `every` | Instead of `at`: `90s`, `30m` or `6h`, one minute at least, counted from midnight of each day it runs (`6h` is 00:00, 06:00, 12:00 and 18:00). |
+| `days` | The days it runs, as the first three letters of each day's name. None: every day. |
+| `timezone` | An IANA time zone's name. None: the computer's. |
+| `catch_up` | Whether a run missed while Galaxia was off, or the computer asleep, is run once on waking. By default, true. |
+
+The handler is given the time the run was due, and returns the seconds until it should be tried again, or nothing when
+it is done:
+
+<div class="langs" markdown>
+
+```python
+@galaxia.schedules.on("digest")
+def digest(due):
+    if not send_digest():
+        return 600                     # try again in 10 minutes
+```
+
+```ts
+galaxia.schedules.on("digest", async (due) => {
+  if (!(await sendDigest())) return 600; // try again in 10 minutes
+});
+```
+
+</div>
+
+A schedule's name is given once, `every` is one minute at least, and `timezone` must be a time zone, or the manifest is
+refused. A unit test runs one with `FakeGalaxia`'s `scheduled(name, due)`.
 
 ## Packaging and installing
 
