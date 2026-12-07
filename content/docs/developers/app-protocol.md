@@ -4,7 +4,7 @@ title: The app protocol
 
 This page specifies the protocol between Galaxia and its apps. It is for developers who write an SDK in another
 language or a server of their own, and for app developers who want to know exactly what their library does. To write
-an app, start with [Outside Galaxia](writing-an-app.md); this page is the reference beneath it.
+an app, start with [Standalone apps with Galaxia agents](standalone-apps.md); this page is the reference beneath it.
 
 The protocol covers what an app may ask of Galaxia and what Galaxia asks of it, how the two talk, what a manifest says,
 and what each capability allows.
@@ -94,7 +94,7 @@ Galaxia generates these from `definition.json`, and its tests check that they ma
 ## The wire
 
 An installed app's backend talks to Galaxia over its standard input and output. An app that Galaxia didn't start
-connects over a WebSocket, `/apps/connect` on the platform's address (see [Connecting](writing-an-app.md#connecting)).
+connects over a WebSocket, `/apps/connect` on the platform's address (see [Connecting](standalone-apps.md#connecting)).
 A panel talks over its own WebSocket, `/_galaxia/ws` on its app's origin. All three carry the same messages.
 
 - **A message** is one JSON object: on a pipe, one line ending in `\n`; on a WebSocket, one text frame.
@@ -193,7 +193,7 @@ Galaxia sets these in the process's environment:
 
 | Variable | Meaning |
 |---|---|
-| `GALAXIA_APP` | The app's name. It tells the SDK's `connect()` that Galaxia started the process. Without it, `connect()` connects over a WebSocket, as an app outside Galaxia. |
+| `GALAXIA_APP` | The app's name. It tells the SDK's `connect()` that Galaxia started the process. Without it, `connect()` connects over a WebSocket, as a standalone app. |
 | `GALAXIA_CLOCK_BEHIND` | If set, how many seconds the app's clock is held behind the computer's, for a test harness's fixed clock. |
 | `GALAXIA_PLATFORM_PID` | The platform's process id, for a backend run by a supervisor, whose parent process is the supervisor rather than the platform. Galaxia's hello gives it too. |
 
@@ -313,8 +313,8 @@ values and defaults. A key that isn't in the schema is refused. An implementatio
 says and applies its defaults. When it refuses a manifest, it says where, as `<file>: <key>: <why>`, with the key
 written like `tools[0].name`.
 
-[The manifest in full](writing-an-app.md#the-manifest-in-full) lists every key, and
-[How a manifest is checked](writing-an-app.md#how-a-manifest-is-checked) gives the rules that the schema can't express.
+[The manifest in full](standalone-apps.md#the-manifest-in-full) lists every key, and
+[How a manifest is checked](standalone-apps.md#how-a-manifest-is-checked) gives the rules that the schema can't express.
 Each kind of key's own rules are on its page: [Schedules](inside-galaxia.md#schedules),
 [Contributions](contributions.md#what-an-app-declares), [Context sources](context-sources.md#the-manifest),
 [Executors](executors.md#the-manifest), and [Link forms](#link-forms) above. A `[panel] slot` other than `panel`, like
@@ -355,7 +355,7 @@ press is followed the same way.
 ## Capabilities
 
 Capabilities are what an app may ask for beyond its own events, tools and panel. `capabilities.json` lists each one,
-with its tier and the words the user is shown before granting it. [Access control](writing-an-app.md#access-control)
+with its tier and the words the user is shown before granting it. [Access control](standalone-apps.md#access-control)
 describes what each public capability lets an app do.
 
 ### The capability check

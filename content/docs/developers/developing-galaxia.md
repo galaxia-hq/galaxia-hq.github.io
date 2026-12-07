@@ -3,7 +3,7 @@ title: Developing Galaxia
 ---
 
 This page is for developers working on Galaxia itself. To install and use Galaxia, see the
-[Quick start](../quickstart.md). To build an app for it, see [Outside Galaxia](writing-an-app.md).
+[Quick start](../quickstart.md). To build an app for it, see [Standalone apps with Galaxia agents](standalone-apps.md).
 
 ## What Galaxia is made of
 
@@ -50,7 +50,7 @@ galaxia/                the Python package
   cli/                  the galaxia command
   utils/                libraries that belong to no layer: files, terminal, processes, imports
 apps/                   Galaxia's own apps (apps/README.md lists them)
-examples/               an example app outside Galaxia, Messenger (examples/messenger/)
+examples/               an example standalone app, Messenger (examples/messenger/)
 frontend/               the front end: one pnpm workspace, at the repository's root (pnpm-workspace.yaml)
   compositor/           the page the platform serves (React, TypeScript, Vite)
   desktop/              the desktop app: the page in a window of its own (Electron)
@@ -68,7 +68,7 @@ build.mjs               the front end's build
 ```
 
 The front end's imports between packages are linted (`eslint.config.mjs`). Other pages cover parts of this tree:
-[The app protocol](app-protocol.md) for `galaxia/platform/protocols/`, [Outside Galaxia](writing-an-app.md) for
+[The app protocol](app-protocol.md) for `galaxia/platform/protocols/`, [Standalone apps with Galaxia agents](standalone-apps.md) for
 `galaxia/sdk/` and `frontend/packages/app/`, [The panel library](inside-galaxia.md#the-panel-library) for
 `frontend/packages/kit/`, and [Testing an app](testing-an-app.md) for `galaxia/testing/`.
 

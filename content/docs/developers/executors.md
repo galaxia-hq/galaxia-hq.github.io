@@ -17,7 +17,7 @@ the tools an executor serves:
 
 ## The manifest
 
-An executor is written like any other app (see [Outside Galaxia](writing-an-app.md) and
+An executor is written like any other app (see [Standalone apps with Galaxia agents](standalone-apps.md) and
 [Inside Galaxia](inside-galaxia.md#the-backend)). An `[executor]` table, which has no keys, declares its role. The
 Executor's manifest, cut down:
 
@@ -52,12 +52,12 @@ The role changes three things:
   are held to.
 
 When a background command ends, the Executor tells the agent with its `command_ended`
-[message](writing-an-app.md#messages), which Chat draws as a quiet notice, not as the user's message.
+[message](standalone-apps.md#messages), which Chat draws as a quiet notice, not as the user's message.
 
 ## Capabilities
 
 The Executor asks for `processes`, and for `context` for its records. Two more capabilities are for apps that work
-with machines. [Access control](writing-an-app.md#access-control) lists every capability.
+with machines. [Access control](standalone-apps.md#access-control) lists every capability.
 
 | Capability | What it lets the app do |
 |---|---|

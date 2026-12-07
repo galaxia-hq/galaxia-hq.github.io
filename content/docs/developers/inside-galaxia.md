@@ -5,14 +5,14 @@ outline: 3
 
 An app can also run inside Galaxia. Once installed, its program becomes the app's **backend**, which Galaxia starts and
 keeps running. With a **panel**, the app shows its own web page in Galaxia, in a task, beside the agents'
-conversations. Both use the manifest, calls and handlers that [Outside Galaxia](writing-an-app.md) describes. This page
+conversations. Both use the manifest, calls and handlers that [Standalone apps with Galaxia agents](standalone-apps.md) describes. This page
 covers only what each adds or changes.
 
 ## The backend
 
 ### What changes
 
-| | Outside Galaxia | Installed in Galaxia |
+| | Standalone | Installed in Galaxia |
 |---|---|---|
 | Starting it | You start it. | Galaxia runs the manifest's `[backend] command` when the backend is first needed, such as when an agent calls one of its tools, and restarts it if it stops. |
 | Its manifest | Given to `connect()`. | `app.toml` in the app's folder, with a `[backend]` table. |
@@ -194,7 +194,7 @@ against Galaxia and its panel's lint, set up as [Testing an app](testing-an-app.
 
 ### Testing the backend
 
-Besides the unit tests in [Outside Galaxia](writing-an-app.md#testing), you can check the backend as Galaxia runs it:
+Besides the [unit tests](standalone-apps.md#testing) every app has, you can check the backend as Galaxia runs it:
 
 - **The conformance check** runs the backend's command and checks that it speaks the protocol:
 
@@ -220,7 +220,7 @@ A panel is the app's own web page, shown in a frame in a task, beside the agents
 and the app's agents work in it through its tools. On this page, "the page" means Galaxia's page, which holds the
 panels.
 
-An app outside Galaxia can have a panel too. Galaxia asks its program for the panel's files, and the SDK answers with
+A standalone app can have a panel too. Galaxia asks its program for the panel's files, and the SDK answers with
 the files of the panel's folder.
 
 ### The panel's manifest keys
@@ -372,7 +372,7 @@ A route returns JSON or a `Response`. A raised error answers with its status, as
 
 | Answer | What it is |
 |---|---|
-| `Response.file_at(...)` | A file on disk. For an installed app, Galaxia serves it, with ranges (see [What Galaxia does for it](#what-galaxia-does-for-it)). For an app outside Galaxia, it is sent as its bytes. |
+| `Response.file_at(...)` | A file on disk. For an installed app, Galaxia serves it, with ranges (see [What Galaxia does for it](#what-galaxia-does-for-it)). For a standalone app, the SDK sends the file's bytes. |
 | `Response.stream(items)` | A stream of frames. Each frame is `(head, data)`, a JSON object and bytes or nothing, or a head alone. The panel reads it with `galaxia.stream` over its own connection to Galaxia, so the stream doesn't hold one of the six HTTP connections a browser allows per origin. |
 | `Response.events(items)` | Server-sent events, each `(name, value)`. |
 | `Response.chunks(items)` | A body, piece by piece. |
@@ -602,4 +602,4 @@ it.
 Test the panel's code with the panel kit's `FakeGalaxia`, and the panel itself in a browser with Playwright, as
 [Testing an app](testing-an-app.md) describes. Test the program's routes with the program's `FakeGalaxia`
 (`fake.request(inst, "GET", "count")`, with `panel=` to ask as a panel would), as
-[Outside Galaxia](writing-an-app.md#testing) describes.
+[Testing](standalone-apps.md#testing) in the main guide describes.

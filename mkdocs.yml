@@ -23,6 +23,7 @@ nav:
       - docs/cli.md
       - Writing an app:
           - docs/developers/writing-an-app.md
+          - docs/developers/standalone-apps.md
           - docs/developers/inside-galaxia.md
           - docs/developers/testing-an-app.md
           - docs/developers/app-protocol.md
