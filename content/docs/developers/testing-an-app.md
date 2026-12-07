@@ -480,11 +480,3 @@ Then it runs the checks on this page: the Python tests, the conformance check, t
 
 If you install Galaxia from its repository URL as a wheel instead, the build is already in it, as long as Node and
 pnpm were available when the wheel was built. Galaxia runs the Notepad example's browser tests the same way.
-
-## What the harness doesn't cover
-
-An app that talks to the outside world, such as a web API, fakes it in its own tests. The backend runs in its own
-process, so it should read where its fake is from its environment, which the platform passes on. For example, Slack's
-backend reads a fake Slack client from `SLACK_FAKE=<a .py file or module>:<class>`, and Paper news reads a file of
-arXiv pages from `PAPER_NEWS_ARXIV`. Each app's `playwright.config.ts` sets its own variables before the platform
-starts.

@@ -2,6 +2,7 @@
 title: The galaxia command
 ---
 
+Here is a reference sheet for Galaxia commands. 
 `galaxia` starts and stops Galaxia, changes its settings, starts actors in your terminal, and lets an actor reach
 the others from its shell. Every command works on one **home**, the folder where Galaxia keeps everything:
 `~/.galaxia` by default, or the folder in `GALAXIA_HOME`, or one given with `--home DIR` before the command

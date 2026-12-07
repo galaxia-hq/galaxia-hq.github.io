@@ -12,10 +12,7 @@ git clone https://github.com/galaxia-hq/Galaxia.git
 cd Galaxia
 python3 -m venv .venv
 .venv/bin/pip install -e .
-node build.mjs
 ```
-
-`node build.mjs` builds Galaxia's page. If you skip it, Galaxia builds the page the first time it starts.
 
 The commands below assume `galaxia` is on your `PATH`: run `source .venv/bin/activate` first, or use
 `.venv/bin/galaxia`.
@@ -39,7 +36,7 @@ galaxia config model gemini/gemini-3.8-flash    # the key from GEMINI_API_KEY
 export GEMINI_API_KEY=...
 ```
 
-`galaxia config model` alone shows the current model. Once Galaxia is running, you can also set it in Settings,
+`galaxia config model` shows the current model. Once Galaxia is running, you can also set it in Settings,
 under **Gatherer model**.
 
 ## Start Galaxia
@@ -50,15 +47,15 @@ galaxia start desktop      # or in the desktop app
 ```
 
 Galaxia starts in the background and opens [http://127.0.0.1:4200](http://127.0.0.1:4200) in your browser, or in
-the [desktop app](#the-desktop-app).
+the [desktop app](#the-desktop-app). The first start takes a little longer, since it builds Galaxia's page.
 
 | Option | What it does |
 |---|---|
 | `--port N` | Serve the page on port `N` instead of 4200. |
 | `--no-open` | Start Galaxia without opening it anywhere. |
 
-Galaxia keeps everything in its home folder, `~/.galaxia`. To use another one, set `GALAXIA_HOME`, or pass
-`--home DIR` before the command (`galaxia --home DIR start`).
+Galaxia keeps everything in its home folder, `~/.galaxia`. To chage it, set `GALAXIA_HOME`, or pass
+`--home DIR` before your commands (`galaxia --home DIR start`).
 
 The first start also installs Galaxia's [apps](#the-apps) in the background.
 
@@ -71,15 +68,14 @@ choices under it:
 |---|---|
 | **In** | The group the actor joins. Actors in the same group share context, so each one knows what the others have done. An actor can also run on its own. |
 | **Directory** | The folder the actor works in. |
-| **On** | The coding agent that runs it, such as Claude Code or Codex. |
+| **On** | The coding agent that runs the actor, such as Claude Code or Codex. |
 
-Type what you want done and press Enter (Shift+Enter starts a new line). The actor appears in the list on the
-left, and you follow it and keep talking to it in its Chat. If the list has no group yet, make one first with the
-folder button at the top of the list.
+If you have not created a group yet, make one first with the
+folder button at the top of the list in the left panel.
 
 <figure class="wide"><picture><source media="(prefers-color-scheme: dark)" srcset="../figures/new-actor-dark.png"><img src="../figures/new-actor.png" alt="A new tab: the box Message a new actor, holding a request to plan a release on a Notes page and do its first to-do, with In catalogue, Directory /tmp/catalogue and On Claude Code under it; below, buttons to open Browser, DocWriter, Files, LaTeX Editor, Notes, Paper news, Slack and Terminal."></picture><figcaption>A new tab. The buttons under the box open an app on its own.</figcaption></figure>
 
-You can also start an actor from a terminal. It works in the current folder, and your terminal is attached to it:
+You can also start an actor from a terminal:
 
 ```sh
 galaxia claude "Add a README to this project"
@@ -87,7 +83,7 @@ galaxia claude "Add a README to this project"
 
 Use `galaxia codex`, `galaxia antigravity`, `galaxia opencode` or `galaxia pi` for the other coding agents. To
 choose the group, put `--group NAME` before the agent's name (`galaxia --group backend codex`). Closing the terminal
-doesn't stop the actor: it keeps working, and it's in the list like any other.
+doesn't stop the actor: agents are persistent unless closed within galaxia.
 
 ## Work across apps
 
@@ -97,7 +93,7 @@ the first change, and show it in Files. It made the Notes page, ticked the to-do
 `catalogue.py` in Files at the line where its new function starts. Files marks the lines it changed with its avatar,
 and the links in its replies open the page and the file.
 
-<figure class="wide full"><a href="../figures/work-across-apps.png"><picture><source media="(prefers-color-scheme: dark)" srcset="../figures/work-across-apps-dark.png"><img src="../figures/work-across-apps.png" alt="Galaxia with one task open: on the left, the list with the group catalogue, its actor and the apps Notes and Files; top middle, Notes showing the page Release 0.2 with three to-dos, the first ticked; top right, Files showing catalogue.py at line 33, where the actor's new function by_author starts, its changes marked with its avatar; below, the actor's Chat: the request and its reply linking to the Notes page and catalogue.py, then a request to show by_author in Files and its answer."></picture></a><figcaption>One task: the actor's Chat, with the Notes page it made and Files showing its change.</figcaption></figure>
+<figure class="wide full"><a href="../figures/work-across-apps.png"><picture><source media="(prefers-color-scheme: dark)" srcset="../figures/work-across-apps-dark.png"><img src="../figures/work-across-apps.png" alt="Galaxia with one task open: on the left, the list with the group catalogue, its actor and the apps Notes and Files; top middle, Notes showing the page Release 0.2 with three to-dos, the first ticked; top right, Files showing catalogue.py at line 33, where the actor's new function by_author starts, its changes marked with its avatar; below, the actor's Chat: the request and its reply linking to the Notes page and catalogue.py, then a request to show by_author in Files and its answer."></picture></a><figcaption>The actor's Chat, with the Notes page it made and Files showing its change.</figcaption></figure>
 
 It works the other way too: you can point an actor at something in an app without copying it into a message, such
 as a line in Notes, text selected in Files, or an element of a page in the Browser. And because actors in the same
@@ -105,7 +101,7 @@ group share context, another actor asked to "do the next to-do" knows about the 
 
 ### The apps
 
-Galaxia's apps are familiar ones, a notebook, a file editor, a browser and Slack among them, made to work with
+Galaxia's comes with common apps, a notebook, a file editor, a browser and Slack among them, made to work with
 agents. Each is its own repository, with a README.
 
 | App | What it is | With agents |

@@ -51,6 +51,7 @@ figcaption { font: 0.88rem/1.45 Inter, system-ui, sans-serif; color: var(--muted
 figure.wide { margin: 28px 0; }
 figure.wide img { max-width: 640px; margin: 0 auto; }
 figure.full img { max-width: none; }
+figure.narrow { max-width: 420px; margin-left: auto; margin-right: auto; }
 .rowcap { font: 0.88rem/1.45 Inter, system-ui, sans-serif; color: var(--muted); text-align: center; margin-top: -10px; }
 .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
   border-radius: 8px; padding: 10px 16px; font-size: 0.95rem; margin: 0 0 1.2em; }

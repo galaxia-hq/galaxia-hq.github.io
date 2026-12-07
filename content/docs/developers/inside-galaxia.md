@@ -12,6 +12,8 @@ covers only what each adds or changes.
 
 ### What changes
 
+Compared with a [standalone app](standalone-apps.md), an installed app's backend differs in these ways:
+
 | | Standalone | Installed in Galaxia |
 |---|---|---|
 | Starting it | You start it. | Galaxia runs the manifest's `[backend] command` when the backend is first needed, such as when an agent calls one of its tools, and restarts it if it stops. |

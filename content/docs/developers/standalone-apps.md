@@ -120,16 +120,19 @@ connects, Galaxia opens its instance, as when the user opens the app, and calls 
 
 ### Running on its own
 
-- **Without Galaxia.** When no Galaxia is running, or the connection drops, the program keeps running. Its calls fail
-  with `Gone` ("not connected"), and `galaxia.connected` is false. It reconnects by itself, waiting longer between
-  tries, and keeps its instance, handlers and event followers. Meanwhile Messenger works as a plain messaging app and
-  shows agents as unavailable.
-- **While it isn't running.** Galaxia keeps its manifest, so agents still see its tools, which answer that the app
-  isn't running. Settings → Apps lists the app, and removing it there makes Galaxia forget it.
-- **Ending.** `galaxia.run()` returns when you call `galaxia.close()` or when Galaxia refuses the app. Until then the
-  program keeps running, connected or not.
-- **Processes it starts.** A process your program starts is not your app. If it calls `connect()`, that fails with a
-  `GalaxiaError` of kind `not_started`, unless it gives a manifest of its own and connects as another app.
+Your program runs whether or not Galaxia does:
+
+- **When Galaxia can't be reached.** If Galaxia isn't running, or the connection drops, your program keeps running.
+  `galaxia.connected` is false, and any call to Galaxia raises `Gone`. The SDK keeps trying to reconnect, waiting
+  longer between tries. Once it's back, your instance, handlers and event followers work again without any code of
+  yours. Meanwhile your app should still work on its own: Messenger stays a plain messaging app and shows its agents
+  as unavailable.
+- **When your program isn't running.** Galaxia remembers the app. Agents still see its tools, and calling one returns
+  an error saying the app isn't running. To remove the app from Galaxia, use Settings → Apps.
+- **Stopping.** `galaxia.run()` keeps going, connected or not, until you call `galaxia.close()` or Galaxia refuses the
+  app, for example because its manifest asks for a capability only Galaxia's own apps have.
+- **Processes your program starts.** A child process can't connect as your app: its `connect()` raises a
+  `GalaxiaError` of kind `not_started`. It can only connect as a different app, with a manifest of its own.
 
 ### A window of its own
 
