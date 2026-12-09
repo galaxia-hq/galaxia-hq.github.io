@@ -167,8 +167,8 @@ options = {}
 
 ### `[groups]`
 
-`context_sources` lists the context sources a new group starts with, `["file_activity"]` at first, which records
-the files an actor's commands change. To change an existing group's, edit its `groups/<group>.toml`.
+`context_sources` lists the context sources a new group starts with, by their apps' names: none at first. To change
+an existing group's, edit its `groups/<group>.toml`.
 
 ### `[start]`
 

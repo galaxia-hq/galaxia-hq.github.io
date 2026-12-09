@@ -122,7 +122,7 @@ folder, with a base class in `base.py` that holds the common behavior, so a harn
 | transcript | its model-call format: which requests are the conversation, the conversation read into parts, titles, recaps, derived facts | `transcript.py` | `TranscriptBase` | the hook server, the view, the agent's state |
 | record | its own files of a session: where it keeps one, following it, its hooks' reports, renaming, saving memory files | `record.py` | `RecordBase` | the hook server, the runtime, coordination |
 | calls | its context-management side: its adaptor, its hook, its hook servers | `calls.py` | `CallsBase` | the context side |
-| files | its file-editing tools, its own folders, the edit guard's paths | `files.py` | `FilesBase` | file activity, the edit guard, the view |
+| files | its file-editing tools, its own folders, the edit guard's paths | `files.py` | `FilesBase` | the edit guard, the view |
 | machine | its own machine tools (shell, files), run by an executor app instead of by the harness | `machine.py` | `MachineBase` | the runtime, the hook relay |
 
 The info part, `info.py` on `InfoBase`, says what the harness is: its name, label and flags, and how its terminal
@@ -534,9 +534,8 @@ rollout instead (`asks_recorded`).
 While it follows a record, the watcher also checks each running background task's output file every 5 s and records
 `task_activity` when the file grows, so nothing else has to read a file to know a task is alive.
 
-Galaxia's file activity app records what each tool call did to files as `file_touched` events, keyed
-`<call>:<how>:<path>`, with the property `call_id`. It reads each call and result through its harness's rules (the
-view and `Action` that `read` gives), not by tool names and input keys.
+What an executor's file tools did to files is recorded as `file_touched` events, keyed `<call>:<how>:<path>`, with
+the property `call_id` (see [Executors](executors.md)).
 
 ### Events Galaxia writes itself
 

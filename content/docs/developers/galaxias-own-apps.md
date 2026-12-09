@@ -24,7 +24,6 @@ The apps that draw the screen, the places they draw in, and how to change one ar
 | [Notifications](the-screens-apps.md#notifications) | Notifications, in the bottom right corner. |
 | [Settings](the-screens-apps.md#settings) | Galaxia's settings, its apps and its machines. |
 | Executor | Runs agents' commands and file tools. It has no panel. See [Executors](executors.md). |
-| File activity | Records which files agents' calls read and changed. It has no panel. See [Context sources](context-sources.md). |
 
 ## The system tier
 

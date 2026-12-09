@@ -7,10 +7,8 @@ answer is stored before the call's context is built, so the agent sees it in tha
 handed agents' events as they are stored. It has no panel, and it isn't the app's backend: Galaxia's agent service runs
 it as a process of its own and is its **host**.
 
-Galaxia currently runs only the context sources of [its own apps](galaxias-own-apps.md). Other apps' context sources
-aren't run yet, because the Apps page can't grant what they ask for. Galaxia's File activity app has one: it records
-which files agents' calls read and changed, and before each model call it tells the agent when files that the
-conversation names have changed on disk.
+Galaxia currently runs only the context sources of [its own apps](galaxias-own-apps.md), and none of them has one yet.
+Other apps' context sources aren't run yet, because the Apps page can't grant what they ask for.
 
 ## The manifest
 
