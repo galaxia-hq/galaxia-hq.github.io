@@ -260,8 +260,8 @@ main.doc footer { text-align: left; }
 @media (max-width: 900px) { main.doc { padding: 24px 16px 64px; } }
 
 /* the home page's figure of layers: apps on Galaxia on Actor-Gatherer */
-.stack { max-width: 580px; margin: 26px auto 6px; padding: 14px; display: grid; gap: 8px; }
-.stack-apps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.stack { max-width: 660px; margin: 26px auto 6px; padding: 14px; display: grid; gap: 8px; }
+.stack-apps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .stack-app { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 2px 7px; border: 1px solid var(--line);
   border-radius: 8px; background: var(--bg); font: 500 0.78rem Inter, system-ui, sans-serif; color: var(--fg); }
 .stack img { background: none; border-radius: 0; }   /* not the white card figures' images get */
@@ -274,4 +274,4 @@ main.doc footer { text-align: left; }
 .stack-layer img { width: 20px; height: 20px; align-self: center; }
 .stack-galaxia { background: var(--tag); }
 .stack-ag { background: var(--bg); border: 1px solid var(--line); }
-@media (max-width: 560px) { .stack-apps { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .stack-apps { grid-template-columns: repeat(4, 1fr); } }

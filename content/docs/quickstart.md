@@ -4,8 +4,18 @@ title: Quick start
 
 ## Install
 
-<p class="reqs">Requires macOS or Linux, Python 3.11+, Node.js 22.13+ (the platform runs on it), git, and a coding
-agent you are signed in to: Claude Code, Codex, Antigravity (with <code>GEMINI_API_KEY</code> set), OpenCode or Pi.</p>
+<p class="reqs">Requires Python 3.11+ and Node.js 22.13+.</p>
+
+To install them on macOS, with [Homebrew](https://brew.sh):
+
+```sh
+brew install python node
+```
+
+On Linux, install `python3`, `python3-venv` and `git` with your package manager, and Node.js 22 from
+[nodejs.org](https://nodejs.org/en/download): most distributions ship an older one.
+
+Then install Galaxia:
 
 ```sh
 git clone https://github.com/galaxia-hq/Galaxia.git
