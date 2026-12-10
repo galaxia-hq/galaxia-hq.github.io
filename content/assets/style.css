@@ -52,6 +52,18 @@ figure.wide { margin: 28px 0; }
 figure.wide img { max-width: 640px; margin: 0 auto; }
 figure.full img { max-width: none; }
 figure.narrow { max-width: 420px; margin-left: auto; margin-right: auto; }
+
+/* the blog post's clickable mockup of Galaxia (a page of its own, in a frame of its shape) */
+figure.app-mock iframe { display: block; width: 100%; aspect-ratio: 1280 / 800; border: 0; border-radius: 6px; background: #f6f6f4; }
+figure.app-mock.is-full iframe { position: fixed; z-index: 1001; left: 0; top: 44px; width: 100vw; height: calc(100vh - 44px);
+  aspect-ratio: auto; border-radius: 0; }
+.mock-full-shade { position: fixed; inset: 0; z-index: 1000; background: #f6f6f4; }
+.mock-full-bar { position: fixed; z-index: 1001; top: 0; left: 0; right: 0; height: 44px; box-sizing: border-box; display: flex;
+  align-items: center; justify-content: space-between; padding: 0 10px 0 18px; background: var(--card); border-bottom: 1px solid var(--line);
+  font: 600 0.9rem Inter, system-ui, sans-serif; color: var(--fg); }
+.mock-full-bar button { font: 500 0.88rem Inter, system-ui, sans-serif; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+.mock-full-bar button:hover { border-color: var(--accent); color: var(--accent); }
 .rowcap { font: 0.88rem/1.45 Inter, system-ui, sans-serif; color: var(--muted); text-align: center; margin-top: -10px; }
 .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
   border-radius: 8px; padding: 10px 16px; font-size: 0.95rem; margin: 0 0 1.2em; }
@@ -246,3 +258,20 @@ main.doc footer { text-align: left; }
 .sidebar .on-page-sub { margin: 0 0 4px 10px; padding-left: 6px; border-left: 1px solid var(--line); }
 .sidebar .on-page-sub a { padding: 2px 10px; font-size: 0.8rem; }
 @media (max-width: 900px) { main.doc { padding: 24px 16px 64px; } }
+
+/* the home page's figure of layers: apps on Galaxia on Actor-Gatherer */
+.stack { max-width: 580px; margin: 26px auto 6px; padding: 14px; display: grid; gap: 8px; }
+.stack-apps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.stack-app { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 2px 7px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--bg); font: 500 0.78rem Inter, system-ui, sans-serif; color: var(--fg); }
+.stack img { background: none; border-radius: 0; }   /* not the white card figures' images get */
+.stack-app img { width: 22px; height: 22px; }
+.stack-yours { border-style: dashed; color: var(--muted); }
+.stack-yours i { font: 600 1rem/22px Inter, system-ui, sans-serif; font-style: normal; height: 22px; }
+.stack-layer { display: flex; align-items: baseline; justify-content: center; gap: 10px; padding: 11px 12px; border-radius: 8px;
+  font: 600 0.98rem Inter, system-ui, sans-serif; color: var(--fg); }
+.stack-layer span { font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+.stack-layer img { width: 20px; height: 20px; align-self: center; }
+.stack-galaxia { background: var(--tag); }
+.stack-ag { background: var(--bg); border: 1px solid var(--line); }
+@media (max-width: 560px) { .stack-apps { grid-template-columns: repeat(3, 1fr); } }

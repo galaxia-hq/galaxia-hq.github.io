@@ -98,4 +98,27 @@
 })();
 </script>
 {%- endif %}
+{#- A mockup's "full screen" link opens it over the page, in the same frame (so what the reader did in it stays), under a
+    bar with a Close button; Escape closes it too. With no script, the link opens the mockup's own page. -#}
+<script>
+document.querySelectorAll('figure.app-mock a.mock-full').forEach(function (link) {
+  var fig = link.closest('figure'), bar, shade;
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  function close() {
+    fig.classList.remove('is-full'); bar.remove(); shade.remove();
+    document.documentElement.style.overflow = ''; removeEventListener('keydown', onKey); link.focus();
+  }
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    shade = document.createElement('div'); shade.className = 'mock-full-shade';
+    bar = document.createElement('div'); bar.className = 'mock-full-bar';
+    bar.innerHTML = '<span></span><button type="button">Close \u00d7</button>';
+    bar.querySelector('span').textContent = fig.querySelector('iframe').title || '';
+    bar.querySelector('button').onclick = close;
+    document.body.append(shade, bar);
+    fig.classList.add('is-full'); document.documentElement.style.overflow = 'hidden';
+    addEventListener('keydown', onKey); bar.querySelector('button').focus();
+  });
+});
+</script>
 {% endblock %}
