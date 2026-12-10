@@ -50,7 +50,7 @@ Galaxia is a platform built around *omniscient* agents (Fig. 2, right). Its key 
 
 For example, when users ask agents to send a message in a Slack application, write a blog post in an editor, or send an email through a mail app, Galaxia ensures each agent has the relevant information about the user and other agents from across applications, unlike in current systems, where the agents in each app work in isolation. Likewise, if a user modifies code through an agent in Claude Code, another agent helping the user write a blog post about that code can be made aware of the changes and adjust the blog post accordingly.
 
-## Apps {#apps}
+## Apps in Galaxia {#apps}
 
 We have currently built nine apps in Galaxia, including Notes, Files, Paper news, Slack, Mail, Calendar, a browser and a LaTeX editor. Each is in its own open-source repository, and you can build on them or write and install new apps yourself. Apps can also build on other projects: our DocWriter app is built on [DocWriter](https://github.com/docwriter-org/docwriter), a third-party, open-source editor where you write and review edits with an AI agent, and it installs in Galaxia like any other app. Figure 3 is a clickable mockup of Galaxia on a demo research project: open an app from the
 list, and its "Get started" steps show how you and its agent can work together in Galaxia.
@@ -59,6 +59,14 @@ list, and its "Get started" steps show how you and its agent can work together i
   <iframe src="figures/apps-mockup.html" title="A clickable mockup of Galaxia and its apps" loading="lazy"></iframe>
   <figcaption><b>Figure 3.</b> A clickable mockup of Galaxia (agent answers are written in advance). <a class="mock-full" href="figures/apps-mockup.html" target="_blank" rel="noopener">See full screen</a>.</figcaption>
 </figure>
+
+**How I use Galaxia.** I have moved my entire work into Galaxia, and rarely do anything outside it (going all in on Galaxia makes sure all my agents always have the right context). The apps cover everything I use in my daily life, but if there are other apps you use, please add them! Galaxia has an app store where you can install new apps. Here are a few things I do with Galaxia in my daily life:
+
+- **Writing papers:** I write my papers in the LaTeX Editor, which stays in sync with Overleaf through Dropbox.
+- **Reading papers:** I use the Paper news app to get notifications about new arXiv papers each day: an agent reads the day's new papers on arXiv and shows me the ones it finds relevant to me.
+- **Slack messages and email:** agents draft replies, using what I've said and done in other apps, for me to review and send.
+- **Implementation:** I built Galaxia with Galaxia. I create a new agent for each feature or bug. I usually have many running at once, and a coordinator agent merges their branches and resolves conflicts.
+- **Planning:** I use the Notes app to keep my notes, to-dos, and design decisions. I often ask agents to answer questions or write action items there, and assign to-dos to agents from the app.
 
 ## Galaxia's Architecture {#architecture}
 

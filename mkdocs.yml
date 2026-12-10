@@ -56,7 +56,7 @@ markdown_extensions:
       toc_depth: "2-3"
 extra:
   css_version: 20
-  github: https://github.com/galaxia-hq
+  github: https://github.com/galaxia-hq/Galaxia
   code: https://github.com/galaxia-hq/Galaxia
   # Who writes posts: a post's front matter names them by these keys (authors: [sepanta, kerem]).
   authors:
